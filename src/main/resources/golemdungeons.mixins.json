@@ -6,11 +6,7 @@
 	"mixins": [
 		"BeardifierMixin",
 		"RaidMixin",
-		"WardenMixin",
-		"cataclysm.AltarOfFireBlockEntityMixin",
-		"cataclysm.HarbingerMixin",
-		"twilightforest.FinalCastleMixin",
-		"twilightforest.StrongholdTrainingRoomComponentMixin"
+		"WardenMixin"
 	],
 	"client": [
 	],
