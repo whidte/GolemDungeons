@@ -10,7 +10,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
-@EventBusSubscriber(modid = GolemDungeons.MODID, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = GolemDungeons.MODID)
 public class GolemItemPriorityHandler {
 
 	@SubscribeEvent(priority = EventPriority.HIGHEST)

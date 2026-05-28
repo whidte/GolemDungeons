@@ -15,8 +15,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.bossevents.CustomBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -35,7 +35,8 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -57,7 +58,7 @@ public class GolemTrialBlockEntity extends BaseBlockEntity implements TickableBl
 
 	@Nullable
 	@SerialField
-	public ResourceLocation trial = null;
+	public Identifier trial = null;
 
 	@SerialField
 	private long lastCost, lastTime;
@@ -69,6 +70,10 @@ public class GolemTrialBlockEntity extends BaseBlockEntity implements TickableBl
 		super(type, pos, state);
 	}
 
+	public CustomBossEvent makeBar() {
+		return new CustomBossEvent(UUID.randomUUID(), trial, GDLang.fromTrial(trial), () -> {
+		});
+	}
 
 	public void clearCharging() {
 		if (level != null && getBlockState().getValue(STATE) == CHARGING) {
@@ -134,7 +139,7 @@ public class GolemTrialBlockEntity extends BaseBlockEntity implements TickableBl
 				return;
 			}
 			if (bar == null) {
-				bar = new CustomBossEvent(trial, GDLang.fromTrial(trial));
+				bar = makeBar();
 				change = true;
 			}
 			if (change) {
@@ -175,7 +180,7 @@ public class GolemTrialBlockEntity extends BaseBlockEntity implements TickableBl
 			for (var e : players) {
 				trialPlayer.add(e.getUUID());
 			}
-			bar = new CustomBossEvent(trial, GDLang.fromTrial(trial));
+			bar = makeBar();
 			bar.setPlayers(players);
 			data.start(this, time, trial, config);
 			level.setBlockAndUpdate(getBlockPos(), getBlockState().setValue(STATE, ACTIVATED));
@@ -194,7 +199,7 @@ public class GolemTrialBlockEntity extends BaseBlockEntity implements TickableBl
 			}
 			if (added) {
 				if (bar == null) {
-					bar = new CustomBossEvent(trial, GDLang.fromTrial(trial));
+					bar = makeBar();
 				}
 				bar.setPlayers(allPlayers);
 				setChanged();
@@ -208,7 +213,7 @@ public class GolemTrialBlockEntity extends BaseBlockEntity implements TickableBl
 			data.updateBar(bar, sl, time);
 	}
 
-	public void setTrial(ResourceLocation id) {
+	public void setTrial(Identifier id) {
 		if (!trialPlayer.isEmpty()) stop();
 		trial = id;
 		setChanged();
@@ -257,13 +262,13 @@ public class GolemTrialBlockEntity extends BaseBlockEntity implements TickableBl
 		if (config.generateChest && level.getBlockState(up).isAir()) {
 			level.setBlockAndUpdate(up, Blocks.CHEST.defaultBlockState());
 		}
-		var cap = level.getCapability(Capabilities.ItemHandler.BLOCK, up, Direction.DOWN);
+		var cap = level.getCapability(Capabilities.Item.BLOCK, up, Direction.DOWN);
 		if (cap != null) {
 			var ans = new ArrayList<ItemStack>();
 			for (var stack : list) {
-				var remain = ItemHandlerHelper.insertItem(cap, stack, false);
-				if (!remain.isEmpty()) {
-					ans.add(remain);
+				var inserted = ResourceHandlerUtil.insertStacking(cap, ItemResource.of(stack), stack.getCount(), null);
+				if (inserted < stack.getCount()) {
+					ans.add(stack.copyWithCount(stack.getCount() - inserted));
 				}
 			}
 			list = ans;

@@ -6,7 +6,6 @@
         "dropChance": 0.5,
         "enchantLevel": 30,
         "stack": {
-          "count": 1,
           "id": "golemdungeons:samurai_golem_chestplate"
         },
         "weight": 100
@@ -17,7 +16,6 @@
         "dropChance": 0.5,
         "enchantLevel": 30,
         "stack": {
-          "count": 1,
           "id": "golemdungeons:samurai_golem_helmet"
         },
         "weight": 100
@@ -28,7 +26,6 @@
         "dropChance": 0.5,
         "enchantLevel": 30,
         "stack": {
-          "count": 1,
           "id": "golemdungeons:samurai_golem_shinguard"
         },
         "weight": 100

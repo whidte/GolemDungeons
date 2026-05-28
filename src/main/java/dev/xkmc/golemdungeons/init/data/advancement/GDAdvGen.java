@@ -1,8 +1,6 @@
 package dev.xkmc.golemdungeons.init.data.advancement;
 
 import com.tterrag.registrate.providers.RegistrateAdvancementProvider;
-import dev.xkmc.golemdungeons.compat.cataclysm.data.CataclysmCompatData;
-import dev.xkmc.golemdungeons.compat.twilightforest.data.TwilightCompatData;
 import dev.xkmc.golemdungeons.init.GolemDungeons;
 import dev.xkmc.golemdungeons.init.data.spawn.FactoryGolemSpawn;
 import dev.xkmc.golemdungeons.init.data.spawn.PiglinGolemSpawn;
@@ -13,14 +11,11 @@ import dev.xkmc.golemdungeons.init.reg.GDModifiers;
 import dev.xkmc.l2core.init.reg.ench.DataGenHolder;
 import dev.xkmc.l2core.serial.advancements.AdvancementGenerator;
 import dev.xkmc.l2core.serial.advancements.CriterionBuilder;
-import dev.xkmc.modulargolems.compat.materials.cataclysm.CataDispatch;
-import dev.xkmc.modulargolems.compat.materials.twilightforest.TFDispatch;
 import net.minecraft.advancements.AdvancementType;
-import net.minecraft.advancements.critereon.LocationPredicate;
-import net.minecraft.advancements.critereon.PlayerTrigger;
+import net.minecraft.advancements.criterion.LocationPredicate;
+import net.minecraft.advancements.criterion.PlayerTrigger;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.structure.Structure;
-import net.neoforged.fml.ModList;
 
 public class GDAdvGen {
 
@@ -32,17 +27,17 @@ public class GDAdvGen {
 						visit(pvd, GDStructureGen.ABANDONED_FACTORY.asKey()),
 						"Remnant of History", "Visit Abandoned Golem Factory");
 		var defeat = root.create("defeat_abandoned_factory", GDItems.ANCIENT_FORGE.get(),
-				CriterionBuilder.one(TrialCompleteTrigger.ins(FactoryGolemSpawn.FACTORY_ALL).build()),
+				CriterionBuilder.Provider.one(TrialCompleteTrigger.ins(FactoryGolemSpawn.FACTORY_ALL).build()),
 				"Mechanical Warfare", "Defeat Trial of Abandoned Factory");
 
 		defeat.create("visit_piglin_factory", GDItems.EYE_OF_CRIMSON_FACTORY.asItem(),
 						visit(pvd, GDStructureGen.PIGLIN_FACTORY.asKey()),
 						"Ancient War Machine", "Visit Piglin Golem Factory")
 				.create("defeat_piglin_factory", GDItems.FLAME_SWORD.get(),
-						CriterionBuilder.one(TrialCompleteTrigger.ins(PiglinGolemSpawn.PIGLIN_ALL).build()),
+						CriterionBuilder.Provider.one(TrialCompleteTrigger.ins(PiglinGolemSpawn.PIGLIN_ALL).build()),
 						"Legacy of Golden Time", "Defeat Trial of Piglin Legacy")
 				.create("reforge_upgrade", GDModifiers.ITEM_REFORGE.get(),
-						CriterionBuilder.item(GDModifiers.ITEM_REFORGE.get()),
+						CriterionBuilder.Provider.item(GDModifiers.ITEM_REFORGE.get()),
 						"Melt and Repair", "Craft Reforge Upgrade")
 				.type(AdvancementType.GOAL);
 
@@ -50,26 +45,29 @@ public class GDAdvGen {
 						visit(pvd, GDStructureGen.SCULK_FACTORY.asKey()),
 						"Infested Laboratory", "Visit Sculk Infested Golem Factory")
 				.create("defeat_sculk_factory", GDItems.SCULK_SCYTHE.get(),
-						CriterionBuilder.one(TrialCompleteTrigger.ins(SculkGolemSpawn.SCULK_ALL).build()),
+						CriterionBuilder.Provider.one(TrialCompleteTrigger.ins(SculkGolemSpawn.SCULK_ALL).build()),
 						"The Hidden Calamity", "Defeat Trial of Sculk Infestation")
 				.create("resistance_upgrade", GDModifiers.ITEM_RESISTANCE.get(),
-						CriterionBuilder.item(GDModifiers.ITEM_RESISTANCE.get()),
+						CriterionBuilder.Provider.item(GDModifiers.ITEM_RESISTANCE.get()),
 						"Rob the Golem", "Use Slicing Axe to obtain Resistance Upgrade")
 				.type(AdvancementType.CHALLENGE);
 
-		if (ModList.get().isLoaded(CataDispatch.MODID)) {
+		//TODO compat
+		/*if (ModList.get().isLoaded(CataDispatch.MODID)) {
 			CataclysmCompatData.genAdv(pvd, defeat);
 		}
 		if (ModList.get().isLoaded(TFDispatch.MODID)) {
 			TwilightCompatData.genAdv(pvd, defeat);
 		}
 
+		 */
+
 		root.finish();
 
 	}
 
 	private static CriterionBuilder visit(RegistrateAdvancementProvider pvd, ResourceKey<Structure> key) {
-		return CriterionBuilder.one(PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inStructure(new DataGenHolder<>(key,null))));
+		return CriterionBuilder.Provider.one(PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inStructure(new DataGenHolder<>(key, null))));
 	}
 
 }

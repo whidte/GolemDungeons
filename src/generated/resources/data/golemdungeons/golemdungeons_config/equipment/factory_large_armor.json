@@ -3,16 +3,14 @@
   "items": {
     "CHEST": [
       {
-        "dropChance": 0.085,
+        "dropChance": 0.0,
         "enchantLevel": 0,
-        "stack": {},
         "weight": 100
       },
       {
         "dropChance": 0.085,
         "enchantLevel": 20,
         "stack": {
-          "count": 1,
           "id": "modulargolems:roman_guard_chestplate"
         },
         "weight": 20
@@ -20,16 +18,14 @@
     ],
     "HEAD": [
       {
-        "dropChance": 0.085,
+        "dropChance": 0.0,
         "enchantLevel": 0,
-        "stack": {},
         "weight": 100
       },
       {
         "dropChance": 0.085,
         "enchantLevel": 20,
         "stack": {
-          "count": 1,
           "id": "modulargolems:roman_guard_helmet"
         },
         "weight": 20
@@ -37,16 +33,14 @@
     ],
     "LEGS": [
       {
-        "dropChance": 0.085,
+        "dropChance": 0.0,
         "enchantLevel": 0,
-        "stack": {},
         "weight": 100
       },
       {
         "dropChance": 0.085,
         "enchantLevel": 20,
         "stack": {
-          "count": 1,
           "id": "modulargolems:roman_guard_shinguard"
         },
         "weight": 20

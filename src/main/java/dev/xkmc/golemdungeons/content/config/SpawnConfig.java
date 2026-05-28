@@ -19,14 +19,15 @@ import dev.xkmc.modulargolems.content.item.golem.GolemPart;
 import dev.xkmc.modulargolems.content.item.upgrade.IUpgradeItem;
 import dev.xkmc.modulargolems.content.item.upgrade.UpgradeItem;
 import dev.xkmc.modulargolems.content.modifier.special.BaseRangedAttackGoal;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.random.SimpleWeightedRandomList;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.animal.horse.Horse;
+import net.minecraft.world.entity.animal.equine.Horse;
 import net.minecraft.world.item.Item;
 
 import javax.annotation.Nullable;
@@ -41,7 +42,7 @@ public class SpawnConfig extends BaseConfig {
 	private static final double[] DEF_CHANCE = {1d, 0.5d, 0.5d, 0.5d};
 
 	@SerialField
-	public ResourceLocation faction = HostileGolemRegistry.DEFAULT.id;
+	public Identifier faction = HostileGolemRegistry.DEFAULT.id;
 
 	@ConfigCollect(CollectType.MAP_OVERWRITE)
 	@SerialField
@@ -49,7 +50,7 @@ public class SpawnConfig extends BaseConfig {
 
 	@ConfigCollect(CollectType.MAP_OVERWRITE)
 	@SerialField
-	public final Map<ResourceLocation, GolemMaterialEntry> materials = new LinkedHashMap<>();
+	public final Map<Identifier, GolemMaterialEntry> materials = new LinkedHashMap<>();
 
 	@ConfigCollect(CollectType.COLLECT)
 	@SerialField
@@ -61,20 +62,20 @@ public class SpawnConfig extends BaseConfig {
 
 	@Nullable
 	@SerialField
-	public ResourceLocation targetTrial = null;
+	public Identifier targetTrial = null;
 
 	@SerialField
 	public double[] upgradeChance;
 
-	private SimpleWeightedRandomList<GolemTypeInfo> typeTable;
-	private final Map<GolemPart<?, ?>, SimpleWeightedRandomList<ResourceLocation>> matTable = new LinkedHashMap<>();
-	private SimpleWeightedRandomList<UpgradeEntry> upTable;
+	private WeightedList<GolemTypeInfo> typeTable;
+	private final Map<GolemPart<?, ?>, WeightedList<Identifier>> matTable = new LinkedHashMap<>();
+	private WeightedList<UpgradeEntry> upTable;
 	private List<EquipmentGroupInfo> equipmentTable;
 
 	@OnInject
 	public void onInject() {
 		if (upgradeChance == null) upgradeChance = DEF_CHANCE;
-		var typeList = SimpleWeightedRandomList.<GolemTypeInfo>builder();
+		var typeList = WeightedList.<GolemTypeInfo>builder();
 		for (var ent : types.entrySet()) {
 			if (ent.getValue().weight() > 0)
 				typeList.add(new GolemTypeInfo(ent.getKey(), ent.getValue()), ent.getValue().weight());
@@ -82,7 +83,7 @@ public class SpawnConfig extends BaseConfig {
 		typeTable = typeList.build();
 		for (var item : GolemType.GOLEM_TYPE_TO_ITEM.values()) {
 			for (var part : item.getEntityType().values()) {
-				var matList = SimpleWeightedRandomList.<ResourceLocation>builder();
+				var matList = WeightedList.<Identifier>builder();
 				for (var ent : materials.entrySet()) {
 					if (ent.getValue().weight() > 0 && !ent.getValue().forbid.contains(part.toItem())) {
 						matList.add(ent.getKey(), ent.getValue().weight());
@@ -92,7 +93,7 @@ public class SpawnConfig extends BaseConfig {
 			}
 		}
 
-		var upList = SimpleWeightedRandomList.<UpgradeEntry>builder();
+		var upList = WeightedList.<UpgradeEntry>builder();
 		for (var e : upgrades) {
 			if (e.weight() > 0)
 				upList.add(e, e.weight());
@@ -115,7 +116,7 @@ public class SpawnConfig extends BaseConfig {
 	@Nullable
 	public LivingEntity summon(ServerLevel sl) {
 		var r = sl.getRandom();
-		var type = typeTable.getRandomValue(r);
+		var type = typeTable.getRandom(r);
 		if (type.isEmpty()) return null;
 		var golemType = GolemType.getGolemType(Wrappers.cast(type.get().type));
 		if (golemType == null) return null;
@@ -123,7 +124,7 @@ public class SpawnConfig extends BaseConfig {
 		if (golem == null) return null;
 		attachEquipments(golem, r);
 		if (!type.get().entry.mounts.isEmpty() && r.nextFloat() < type.get().entry.mountChance) {
-			var mount = type.get().mountTable.getRandomValue(r);
+			var mount = type.get().mountTable.getRandom(r);
 			if (!mount.isEmpty()) {
 				var mountType = mount.get();
 				var mountGolem = GolemType.getGolemType(Wrappers.cast(mountType));
@@ -131,7 +132,7 @@ public class SpawnConfig extends BaseConfig {
 				if (mountGolem != null) {
 					mountEntity = createGolem(sl, mountGolem, r);
 				} else {
-					mountEntity = mountType.create(sl);
+					mountEntity = mountType.create(sl, EntitySpawnReason.TRIAL_SPAWNER);
 					if (mountEntity instanceof Horse animal) {
 						animal.setTamed(true);
 					}
@@ -182,7 +183,7 @@ public class SpawnConfig extends BaseConfig {
 		var mats = new ArrayList<GolemMaterial>();
 		int max = golem.values().length;
 		for (var p : golem.values()) {
-			var mat = matTable.get(p.toItem()).getRandomValue(r);
+			var mat = matTable.get(p.toItem()).getRandom(r);
 			if (mat.isEmpty()) return null;
 			mats.add(p.toItem().parseMaterial(mat.get()));
 			for (var b : materials.get(mat.get()).bonus) {
@@ -194,14 +195,14 @@ public class SpawnConfig extends BaseConfig {
 		ups = validate(mats, ups, holder);
 		for (double prob : upgradeChance) {
 			if (r.nextFloat() > prob) break;
-			var up = upTable.getRandomValue(r);
+			var up = upTable.getRandom(r);
 			if (up.isPresent() && up.get().upgrade instanceof IUpgradeItem item) {
 				if (!fitsOn(mats, ups, holder, item))
 					continue;
 				ups.add((Item) item);
 			}
 		}
-		var e = golem.create(sl);
+		var e = golem.create(sl, EntitySpawnReason.TRIAL_SPAWNER);
 		var fac = HostileGolemRegistry.getFaction(faction);
 		var uuid = (fac == null ? HostileGolemRegistry.DEFAULT : fac).uuid;
 		e.onCreate(mats, new GolemUpgrade(0, ups), uuid);
@@ -216,7 +217,7 @@ public class SpawnConfig extends BaseConfig {
 	private void attachEquipments(LivingEntity e, RandomSource r) {
 		for (var ent : equipmentTable) {
 			if (ent.group.type != e.getType()) continue;
-			var set = ent.setTable.getRandomValue(r);
+			var set = ent.setTable.getRandom(r);
 			if (set.isEmpty()) continue;
 			var data = GolemDungeons.ITEMS.getEntry(set.get());
 			if (data == null) continue;
@@ -280,14 +281,14 @@ public class SpawnConfig extends BaseConfig {
 			this(type, new ArrayList<>());
 		}
 
-		public EquipmentGroup add(int weight, ResourceLocation id) {
+		public EquipmentGroup add(int weight, Identifier id) {
 			sets.add(new EquipmentSet(weight, id));
 			return this;
 		}
 
 	}
 
-	public record EquipmentSet(int weight, ResourceLocation target) {
+	public record EquipmentSet(int weight, Identifier target) {
 
 	}
 
@@ -296,12 +297,12 @@ public class SpawnConfig extends BaseConfig {
 		return this;
 	}
 
-	public SpawnConfig mat(ResourceLocation mat, int weight) {
+	public SpawnConfig mat(Identifier mat, int weight) {
 		materials.put(mat, new GolemMaterialEntry(weight));
 		return this;
 	}
 
-	public SpawnConfig mat(ResourceLocation mat, GolemMaterialEntry entry) {
+	public SpawnConfig mat(Identifier mat, GolemMaterialEntry entry) {
 		materials.put(mat, entry);
 		return this;
 	}
@@ -316,7 +317,7 @@ public class SpawnConfig extends BaseConfig {
 		return this;
 	}
 
-	public SpawnConfig asTrialKey(ResourceLocation trial) {
+	public SpawnConfig asTrialKey(Identifier trial) {
 		targetTrial = trial;
 		return this;
 	}
@@ -330,12 +331,12 @@ public class SpawnConfig extends BaseConfig {
 
 		private final EntityType<?> type;
 		private final GolemTypeEntry entry;
-		private final SimpleWeightedRandomList<EntityType<?>> mountTable;
+		private final WeightedList<EntityType<?>> mountTable;
 
 		private GolemTypeInfo(EntityType<?> type, GolemTypeEntry entry) {
 			this.type = type;
 			this.entry = entry;
-			SimpleWeightedRandomList.Builder<EntityType<?>> mountList = SimpleWeightedRandomList.builder();
+			WeightedList.Builder<EntityType<?>> mountList = WeightedList.builder();
 			for (var e : entry.mounts)
 				if (e.weight > 0)
 					mountList.add(e.mount(), e.weight);
@@ -346,11 +347,11 @@ public class SpawnConfig extends BaseConfig {
 	private static class EquipmentGroupInfo {
 
 		private final EquipmentGroup group;
-		private final SimpleWeightedRandomList<ResourceLocation> setTable;
+		private final WeightedList<Identifier> setTable;
 
 		private EquipmentGroupInfo(EquipmentGroup group) {
 			this.group = group;
-			var builder = SimpleWeightedRandomList.<ResourceLocation>builder();
+			var builder = WeightedList.<Identifier>builder();
 			for (var e : group.sets())
 				if (e.weight > 0)
 					builder.add(e.target(), e.weight());

@@ -6,8 +6,8 @@ import dev.xkmc.l2core.serial.config.ConfigCollect;
 import dev.xkmc.l2serial.serialization.marker.SerialClass;
 import dev.xkmc.l2serial.serialization.marker.SerialField;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
@@ -34,7 +34,7 @@ public class TrialConfig extends BaseConfig {
 
 	@Nullable
 	@SerialField
-	public ResourceLocation reward;
+	public Identifier reward;
 
 	public TrialConfig add(WaveEntry... entries) {
 		list.add(new ArrayList<>(List.of(entries)));
@@ -59,7 +59,7 @@ public class TrialConfig extends BaseConfig {
 	}
 
 	public TrialConfig setReward(ResourceKey<LootTable> loot) {
-		this.reward = loot.location();
+		this.reward = loot.identifier();
 		return this;
 	}
 
@@ -70,7 +70,7 @@ public class TrialConfig extends BaseConfig {
 		return diff.y > minY && diff.y < maxY;
 	}
 
-	public record WaveEntry(ResourceLocation target, int num) {
+	public record WaveEntry(Identifier target, int num) {
 
 	}
 

@@ -6,7 +6,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.xkmc.golemdungeons.init.reg.GDWorldGen;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
@@ -33,7 +33,7 @@ public class GDCustomPiece extends GDSimplePiece {
 	private final int xzMargin, fixHeight;
 
 	protected GDCustomPiece(
-			Either<ResourceLocation, StructureTemplate> id,
+			Either<Identifier, StructureTemplate> id,
 			Holder<StructureProcessorList> list,
 			StructureTemplatePool.Projection proj,
 			TerrainAdjustment adj, int xz, Optional<Integer> fixHeight) {
@@ -44,7 +44,7 @@ public class GDCustomPiece extends GDSimplePiece {
 	}
 
 	public GDCustomPiece(
-			ResourceLocation template,
+			Identifier template,
 			Holder<StructureProcessorList> list,
 			StructureTemplatePool.Projection proj,
 			TerrainAdjustment adj, int xz, int fixHeight

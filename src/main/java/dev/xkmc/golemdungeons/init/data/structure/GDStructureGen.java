@@ -4,8 +4,8 @@ import com.tterrag.registrate.providers.DataProviderInitializer;
 import dev.xkmc.golemdungeons.init.GolemDungeons;
 import dev.xkmc.golemdungeons.init.data.loot.GDLootGen;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.MobCategory;
@@ -34,12 +34,11 @@ import java.util.Map;
 import java.util.Optional;
 
 import static net.minecraft.world.level.levelgen.structure.structures.JigsawStructure.DEFAULT_DIMENSION_PADDING;
-import static net.minecraft.world.level.levelgen.structure.structures.JigsawStructure.DEFAULT_LIQUID_SETTINGS;
 
 public class GDStructureGen {
 
 	public record GDStructure(
-			ResourceLocation id, int spacing, int separation,
+			Identifier id, int spacing, int separation,
 			List<StructureProcessor> processors,
 			List<GDPieceData> pools,
 			Map<MobCategory, StructureSpawnOverride> spawns,
@@ -153,7 +152,7 @@ public class GDStructureGen {
 		init.add(Registries.TEMPLATE_POOL, ctx -> {
 			var empty = ctx.lookup(Registries.TEMPLATE_POOL)
 					.getOrThrow(ResourceKey.create(Registries.TEMPLATE_POOL,
-							ResourceLocation.withDefaultNamespace("empty")));
+							Identifier.withDefaultNamespace("empty")));
 			for (var e : STRUCTURES) {
 				var base = ctx.lookup(Registries.PROCESSOR_LIST)
 						.getOrThrow(ResourceKey.create(Registries.PROCESSOR_LIST, e.id()));
@@ -171,7 +170,7 @@ public class GDStructureGen {
 				ctx.register(ResourceKey.create(Registries.STRUCTURE, e.id()), new JigsawStructure(
 						new Structure.StructureSettings(biome, e.spawns(), e.step(), e.beard()),
 						pool, Optional.empty(), 7, e.height(), false, e.heightMap(),
-						80, List.of(), DEFAULT_DIMENSION_PADDING, LiquidSettings.IGNORE_WATERLOGGING)
+						new JigsawStructure.MaxDistance(80), List.of(), DEFAULT_DIMENSION_PADDING, LiquidSettings.IGNORE_WATERLOGGING)
 				);
 			}
 		});

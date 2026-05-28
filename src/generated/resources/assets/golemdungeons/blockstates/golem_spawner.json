@@ -1,64 +1,16 @@
 {
   "variants": {
-    "facing=east,state=activated": {
-      "model": "golemdungeons:block/golem_spawner_activated",
-      "y": 90
-    },
-    "facing=east,state=charging": {
-      "model": "golemdungeons:block/golem_spawner_charging",
-      "y": 90
-    },
-    "facing=east,state=idle": {
-      "model": "golemdungeons:block/golem_spawner",
-      "y": 90
-    },
-    "facing=east,state=victory": {
-      "model": "golemdungeons:block/golem_spawner_victory",
-      "y": 90
-    },
-    "facing=north,state=activated": {
+    "state=activated": {
       "model": "golemdungeons:block/golem_spawner_activated"
     },
-    "facing=north,state=charging": {
+    "state=charging": {
       "model": "golemdungeons:block/golem_spawner_charging"
     },
-    "facing=north,state=idle": {
+    "state=idle": {
       "model": "golemdungeons:block/golem_spawner"
     },
-    "facing=north,state=victory": {
+    "state=victory": {
       "model": "golemdungeons:block/golem_spawner_victory"
-    },
-    "facing=south,state=activated": {
-      "model": "golemdungeons:block/golem_spawner_activated",
-      "y": 180
-    },
-    "facing=south,state=charging": {
-      "model": "golemdungeons:block/golem_spawner_charging",
-      "y": 180
-    },
-    "facing=south,state=idle": {
-      "model": "golemdungeons:block/golem_spawner",
-      "y": 180
-    },
-    "facing=south,state=victory": {
-      "model": "golemdungeons:block/golem_spawner_victory",
-      "y": 180
-    },
-    "facing=west,state=activated": {
-      "model": "golemdungeons:block/golem_spawner_activated",
-      "y": 270
-    },
-    "facing=west,state=charging": {
-      "model": "golemdungeons:block/golem_spawner_charging",
-      "y": 270
-    },
-    "facing=west,state=idle": {
-      "model": "golemdungeons:block/golem_spawner",
-      "y": 270
-    },
-    "facing=west,state=victory": {
-      "model": "golemdungeons:block/golem_spawner_victory",
-      "y": 270
     }
   }
 }

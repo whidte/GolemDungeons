@@ -1,0 +1,19 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "golemdungeons:item/ancient_forge_icon"
+        },
+        "when": "gui"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "golemdungeons:item/ancient_forge"
+    },
+    "property": "minecraft:display_context"
+  }
+}

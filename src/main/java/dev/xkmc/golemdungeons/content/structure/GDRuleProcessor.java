@@ -1,7 +1,6 @@
 package dev.xkmc.golemdungeons.content.structure;
 
 import com.google.common.collect.ImmutableList;
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import dev.xkmc.golemdungeons.init.reg.GDWorldGen;
 import net.minecraft.core.BlockPos;

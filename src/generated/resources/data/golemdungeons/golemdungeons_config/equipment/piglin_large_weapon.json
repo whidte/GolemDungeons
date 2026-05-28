@@ -6,7 +6,6 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
-          "count": 1,
           "id": "modulargolems:netherite_golem_axe"
         },
         "weight": 50
@@ -15,7 +14,6 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
-          "count": 1,
           "id": "modulargolems:netherite_golem_sword"
         },
         "weight": 50
@@ -24,7 +22,6 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
-          "count": 1,
           "id": "modulargolems:netherite_golem_spear"
         },
         "weight": 50
@@ -33,7 +30,6 @@
         "dropChance": 2.0,
         "enchantLevel": 30,
         "stack": {
-          "count": 1,
           "id": "golemdungeons:flame_sword"
         },
         "weight": 50

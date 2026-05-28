@@ -14,25 +14,25 @@ import dev.xkmc.modulargolems.init.material.GolemWeaponType;
 import dev.xkmc.modulargolems.init.material.VanillaGolemWeaponMaterial;
 import dev.xkmc.modulargolems.init.registrate.GolemItems;
 import dev.xkmc.modulargolems.init.registrate.GolemTypes;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
 
 public class SculkGolemSpawn extends AbstractGolemSpawn {
 
-	public static final ResourceLocation ITEM_LARGE_ARMOR = GolemDungeons.loc("sculk_large_armor");
-	public static final ResourceLocation ITEM_LARGE_WEAPON = GolemDungeons.loc("sculk_large_weapon");
-	public static final ResourceLocation ITEM_LARGE_WEAPON_BETTER = GolemDungeons.loc("sculk_large_weapon_better");
-	public static final ResourceLocation ITEM_HUMANOID_ARMOR = GolemDungeons.loc("sculk_humanoid_armor");
-	public static final ResourceLocation ITEM_HUMANOID_MELEE = GolemDungeons.loc("sculk_humanoid_weapon_melee");
-	public static final ResourceLocation ITEM_HUMANOID_BOW = GolemDungeons.loc("sculk_humanoid_weapon_crossbow");
+	public static final Identifier ITEM_LARGE_ARMOR = GolemDungeons.loc("sculk_large_armor");
+	public static final Identifier ITEM_LARGE_WEAPON = GolemDungeons.loc("sculk_large_weapon");
+	public static final Identifier ITEM_LARGE_WEAPON_BETTER = GolemDungeons.loc("sculk_large_weapon_better");
+	public static final Identifier ITEM_HUMANOID_ARMOR = GolemDungeons.loc("sculk_humanoid_armor");
+	public static final Identifier ITEM_HUMANOID_MELEE = GolemDungeons.loc("sculk_humanoid_weapon_melee");
+	public static final Identifier ITEM_HUMANOID_BOW = GolemDungeons.loc("sculk_humanoid_weapon_crossbow");
 
-	public static final ResourceLocation SCULK_ALL = GolemDungeons.loc("sculk_infestation");
-	public static final ResourceLocation LARGE = GolemDungeons.loc("sculk_large_1");
-	public static final ResourceLocation HUMANOID_MELEE = GolemDungeons.loc("sculk_humanoid_melee");
-	public static final ResourceLocation HUMANOID_RANGED = GolemDungeons.loc("sculk_humanoid_ranged");
-	public static final ResourceLocation SCULK_BETTER = GolemDungeons.loc("sculk_full");
+	public static final Identifier SCULK_ALL = GolemDungeons.loc("sculk_infestation");
+	public static final Identifier LARGE = GolemDungeons.loc("sculk_large_1");
+	public static final Identifier HUMANOID_MELEE = GolemDungeons.loc("sculk_humanoid_melee");
+	public static final Identifier HUMANOID_RANGED = GolemDungeons.loc("sculk_humanoid_ranged");
+	public static final Identifier SCULK_BETTER = GolemDungeons.loc("sculk_full");
 
 	public static void add(ConfigDataProvider.Collector map) {
 

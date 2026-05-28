@@ -1,0 +1,19 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "golemdungeons:item/sculk_golem_scythe_icon"
+        },
+        "when": "gui"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "golemdungeons:item/sculk_golem_scythe"
+    },
+    "property": "minecraft:display_context"
+  }
+}

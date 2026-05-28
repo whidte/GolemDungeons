@@ -6,7 +6,6 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
-          "count": 1,
           "id": "minecraft:iron_axe"
         },
         "weight": 100
@@ -15,7 +14,6 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
-          "count": 1,
           "id": "minecraft:iron_sword"
         },
         "weight": 100
@@ -26,7 +24,6 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
-          "count": 1,
           "id": "minecraft:shield"
         },
         "weight": 100

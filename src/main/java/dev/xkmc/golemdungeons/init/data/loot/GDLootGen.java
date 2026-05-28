@@ -1,14 +1,12 @@
 package dev.xkmc.golemdungeons.init.data.loot;
 
 import com.tterrag.registrate.providers.loot.RegistrateLootTableProvider;
-import dev.xkmc.golemdungeons.compat.twilightforest.data.TwilightCompatData;
 import dev.xkmc.golemdungeons.init.GolemDungeons;
 import dev.xkmc.golemdungeons.init.data.spawn.FactoryGolemSpawn;
 import dev.xkmc.golemdungeons.init.data.spawn.PiglinGolemSpawn;
 import dev.xkmc.golemdungeons.init.data.spawn.SculkGolemSpawn;
 import dev.xkmc.golemdungeons.init.reg.GDItems;
 import dev.xkmc.l2core.serial.loot.LootTableTemplate;
-import dev.xkmc.modulargolems.compat.materials.twilightforest.TFDispatch;
 import dev.xkmc.modulargolems.init.registrate.GolemItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -17,7 +15,6 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.neoforged.fml.ModList;
 
 public class GDLootGen {
 
@@ -299,9 +296,8 @@ public class GDLootGen {
 			));
 		}
 
-		if (ModList.get().isLoaded(TFDispatch.MODID)) {
-			TwilightCompatData.genLoot(pvd);
-		}
+		//TODO TF compat
+		//if (ModList.get().isLoaded(TFDispatch.MODID)) TwilightCompatData.genLoot(pvd);
 
 	}
 

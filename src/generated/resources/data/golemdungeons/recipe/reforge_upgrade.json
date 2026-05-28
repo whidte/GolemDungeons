@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "golemdungeons:flame_core"
-    },
-    "C": {
-      "item": "minecraft:anvil"
-    },
-    "E": {
-      "item": "modulargolems:empty_upgrade"
-    },
-    "I": {
-      "item": "minecraft:blast_furnace"
-    }
+    "B": "golemdungeons:flame_core",
+    "C": "minecraft:anvil",
+    "E": "modulargolems:empty_upgrade",
+    "I": "minecraft:blast_furnace"
   },
   "pattern": [
     " I ",
@@ -21,7 +13,6 @@
     " C "
   ],
   "result": {
-    "count": 1,
     "id": "golemdungeons:reforge_upgrade"
   }
 }

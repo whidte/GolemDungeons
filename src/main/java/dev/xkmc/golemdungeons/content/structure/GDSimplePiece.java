@@ -1,12 +1,11 @@
 package dev.xkmc.golemdungeons.content.structure;
 
 import com.mojang.datafixers.util.Either;
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.xkmc.golemdungeons.init.reg.GDWorldGen;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElementType;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
@@ -24,12 +23,12 @@ public class GDSimplePiece extends SinglePoolElement {
 			projectionCodec()
 	).apply(i, GDSimplePiece::new));
 
-	protected GDSimplePiece(Either<ResourceLocation, StructureTemplate> id, Holder<StructureProcessorList> proc, StructureTemplatePool.Projection projection) {
+	protected GDSimplePiece(Either<Identifier, StructureTemplate> id, Holder<StructureProcessorList> proc, StructureTemplatePool.Projection projection) {
 		super(id, proc, projection, Optional.of(LiquidSettings.IGNORE_WATERLOGGING));
 	}
 
 	public GDSimplePiece(
-			ResourceLocation template,
+			Identifier template,
 			Holder<StructureProcessorList> list,
 			StructureTemplatePool.Projection proj
 	) {

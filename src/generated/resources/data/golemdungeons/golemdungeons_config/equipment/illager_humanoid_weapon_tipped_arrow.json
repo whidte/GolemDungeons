@@ -6,7 +6,6 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
-          "count": 1,
           "id": "minecraft:crossbow"
         },
         "weight": 100
@@ -22,7 +21,6 @@
               "potion": "minecraft:long_poison"
             }
           },
-          "count": 1,
           "id": "minecraft:tipped_arrow"
         },
         "weight": 100
@@ -36,7 +34,6 @@
               "potion": "minecraft:strong_slowness"
             }
           },
-          "count": 1,
           "id": "minecraft:tipped_arrow"
         },
         "weight": 100
@@ -50,7 +47,6 @@
               "potion": "minecraft:long_weakness"
             }
           },
-          "count": 1,
           "id": "minecraft:tipped_arrow"
         },
         "weight": 100
@@ -64,7 +60,6 @@
               "potion": "minecraft:strong_harming"
             }
           },
-          "count": 1,
           "id": "minecraft:tipped_arrow"
         },
         "weight": 100

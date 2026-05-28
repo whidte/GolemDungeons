@@ -1,9 +1,6 @@
 package dev.xkmc.golemdungeons.content.spawner;
 
-import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
 import dev.xkmc.golemdungeons.init.reg.GDItems;
-import dev.xkmc.l2modularblock.core.DelegateBlock;
 import dev.xkmc.l2modularblock.impl.BlockEntityBlockMethodImpl;
 import dev.xkmc.l2modularblock.mult.CreateBlockStateBlockMethod;
 import dev.xkmc.l2modularblock.mult.DefaultStateBlockMethod;
@@ -42,13 +39,5 @@ public class GolemTrialBlock implements CreateBlockStateBlockMethod, DefaultStat
 		return state.setValue(STATE, State.IDLE);
 	}
 
-	public static void buildStates(DataGenContext<Block, DelegateBlock> ctx, RegistrateBlockstateProvider pvd) {
-		pvd.horizontalBlock(ctx.get(), state -> {
-			var s = state.getValue(STATE);
-			String suffix = s == State.IDLE ? "" : ("_" + s.getSerializedName());
-			return pvd.models().cubeAll("block/" + ctx.getName() + suffix, pvd.modLoc("block/" + ctx.getName() + suffix))
-					.renderType("cutout");
-		});
-	}
 
 }

@@ -6,7 +6,6 @@
         "dropChance": 0.085,
         "enchantLevel": 20,
         "stack": {
-          "count": 1,
           "id": "minecraft:chainmail_chestplate"
         },
         "weight": 50
@@ -17,7 +16,6 @@
         "dropChance": 0.085,
         "enchantLevel": 20,
         "stack": {
-          "count": 1,
           "id": "minecraft:chainmail_boots"
         },
         "weight": 50
@@ -28,7 +26,6 @@
         "dropChance": 0.085,
         "enchantLevel": 20,
         "stack": {
-          "count": 1,
           "id": "minecraft:chainmail_helmet"
         },
         "weight": 50
@@ -39,7 +36,6 @@
         "dropChance": 0.085,
         "enchantLevel": 20,
         "stack": {
-          "count": 1,
           "id": "minecraft:chainmail_leggings"
         },
         "weight": 50

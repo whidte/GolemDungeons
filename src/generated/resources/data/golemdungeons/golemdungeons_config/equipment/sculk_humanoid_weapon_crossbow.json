@@ -6,7 +6,6 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
-          "count": 1,
           "id": "minecraft:bow"
         },
         "weight": 100
@@ -17,7 +16,6 @@
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
-          "count": 1,
           "id": "minecraft:arrow"
         },
         "weight": 50
@@ -31,7 +29,6 @@
               "potion": "minecraft:strong_harming"
             }
           },
-          "count": 1,
           "id": "minecraft:tipped_arrow"
         },
         "weight": 50

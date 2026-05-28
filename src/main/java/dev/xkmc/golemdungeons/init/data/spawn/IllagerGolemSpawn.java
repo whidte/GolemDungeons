@@ -12,7 +12,7 @@ import dev.xkmc.modulargolems.init.material.GolemWeaponType;
 import dev.xkmc.modulargolems.init.material.VanillaGolemWeaponMaterial;
 import dev.xkmc.modulargolems.init.registrate.GolemItems;
 import dev.xkmc.modulargolems.init.registrate.GolemTypes;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Items;
@@ -20,20 +20,20 @@ import net.minecraft.world.item.alchemy.Potions;
 
 public class IllagerGolemSpawn extends AbstractGolemSpawn {
 
-	public static final ResourceLocation ITEM_LARGE_ARMOR = GolemDungeons.loc("illager_large_armor");
-	public static final ResourceLocation ITEM_LARGE_WEAPON = GolemDungeons.loc("illager_large_weapon");
-	public static final ResourceLocation ITEM_HUMANOID_ARMOR = GolemDungeons.loc("illager_humanoid_armor");
-	public static final ResourceLocation ITEM_HUMANOID_MELEE = GolemDungeons.loc("illager_humanoid_weapon_melee");
-	public static final ResourceLocation ITEM_HUMANOID_TIPPED = GolemDungeons.loc("illager_humanoid_weapon_tipped_arrow");
-	public static final ResourceLocation ITEM_HUMANOID_ROCKET = GolemDungeons.loc("illager_humanoid_weapon_rocket_crossbow");
-	public static final ResourceLocation ITEM_HORSE_ARMOR = GolemDungeons.loc("illager_horse_armor");
+	public static final Identifier ITEM_LARGE_ARMOR = GolemDungeons.loc("illager_large_armor");
+	public static final Identifier ITEM_LARGE_WEAPON = GolemDungeons.loc("illager_large_weapon");
+	public static final Identifier ITEM_HUMANOID_ARMOR = GolemDungeons.loc("illager_humanoid_armor");
+	public static final Identifier ITEM_HUMANOID_MELEE = GolemDungeons.loc("illager_humanoid_weapon_melee");
+	public static final Identifier ITEM_HUMANOID_TIPPED = GolemDungeons.loc("illager_humanoid_weapon_tipped_arrow");
+	public static final Identifier ITEM_HUMANOID_ROCKET = GolemDungeons.loc("illager_humanoid_weapon_rocket_crossbow");
+	public static final Identifier ITEM_HORSE_ARMOR = GolemDungeons.loc("illager_horse_armor");
 
-	public static final ResourceLocation ILLAGER_ALL = GolemDungeons.loc("illagers_creation");
-	public static final ResourceLocation RAID_HUMANOID_MELEE = GolemDungeons.loc("raid_humanoid_melee");
-	public static final ResourceLocation RAID_HUMANOID_RANGED = GolemDungeons.loc("raid_humanoid_ranged");
-	public static final ResourceLocation RAID_LARGE = GolemDungeons.loc("raid_large");
+	public static final Identifier ILLAGER_ALL = GolemDungeons.loc("illagers_creation");
+	public static final Identifier RAID_HUMANOID_MELEE = GolemDungeons.loc("raid_humanoid_melee");
+	public static final Identifier RAID_HUMANOID_RANGED = GolemDungeons.loc("raid_humanoid_ranged");
+	public static final Identifier RAID_LARGE = GolemDungeons.loc("raid_large");
 
-	public static final ResourceLocation RAIDS = GolemDungeons.loc("raids");
+	public static final Identifier RAIDS = GolemDungeons.loc("raids");
 
 	public static void add(ConfigDataProvider.Collector map) {
 		addLarge(map);

@@ -9,27 +9,28 @@ import dev.xkmc.golemdungeons.init.reg.GDItems;
 import dev.xkmc.golemdungeons.util.GolemUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 
 import java.util.LinkedHashSet;
-import java.util.List;
+import java.util.function.Consumer;
 
 public class HostileSummonWand extends Item {
 
-	public static ItemStack of(ResourceLocation rl) {
+	public static ItemStack of(Identifier rl) {
 		var ans = GDItems.SUMMON.asStack();
 		GDItems.TRIAL.set(ans, rl);
 		GDItems.MODID.set(ans, rl.getNamespace());
 		return ans;
 	}
 
-	public static ResourceLocation getId(ItemStack stack) {
+	public static Identifier getId(ItemStack stack) {
 		var ans = GDItems.TRIAL.get(stack);
 		if (ans != null && GolemDungeons.SPAWN.getEntry(ans) != null) return ans;
 		var list = SummonWandSelector.getAll(getModid(stack));
@@ -65,12 +66,12 @@ public class HostileSummonWand extends Item {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> list, TooltipFlag flag) {
-		list.add(GDLang.WAND_USAGE.get());
-		list.add(GDLang.WAND_MODID.get(Component.translatable("trial_selector." + getModid(stack)).withStyle(ChatFormatting.GOLD)));
-		list.add(GDLang.WAND_FACTION.get(GDLang.fromTrial(getId(stack)).withStyle(ChatFormatting.LIGHT_PURPLE)));
-		list.add(GDLang.WAND_BLOCK.get());
-		list.add(GDLang.WAND_TRIAL.get());
+	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay disp, Consumer<Component> list, TooltipFlag flag) {
+		list.accept(GDLang.WAND_USAGE.get());
+		list.accept(GDLang.WAND_MODID.get(Component.translatable("trial_selector." + getModid(stack)).withStyle(ChatFormatting.GOLD)));
+		list.accept(GDLang.WAND_FACTION.get(GDLang.fromTrial(getId(stack)).withStyle(ChatFormatting.LIGHT_PURPLE)));
+		list.accept(GDLang.WAND_BLOCK.get());
+		list.accept(GDLang.WAND_TRIAL.get());
 	}
 
 	@Override

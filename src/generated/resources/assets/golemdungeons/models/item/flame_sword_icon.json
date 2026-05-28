@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "golemdungeons:item/equipments/flame_sword_icon"
+  }
+}

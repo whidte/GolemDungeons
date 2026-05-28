@@ -4,11 +4,12 @@ import dev.xkmc.l2serial.util.LazyFunction;
 import dev.xkmc.modulargolems.content.entity.common.AbstractGolemEntity;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.world.level.block.entity.BannerPatterns;
@@ -25,11 +26,11 @@ public class RemnantFaction extends DungeonFaction {
 				new BannerPatternLayers.Layer(reg.getOrThrow(BannerPatterns.STRIPE_TOP), DyeColor.YELLOW),
 				new BannerPatternLayers.Layer(reg.getOrThrow(BannerPatterns.STRIPE_MIDDLE), DyeColor.GRAY)
 		)));
-		stack.set(DataComponents.HIDE_ADDITIONAL_TOOLTIP, Unit.INSTANCE);
+		stack.set(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT.withHidden(DataComponents.BANNER_PATTERNS, true));
 		return stack;
 	});
 
-	public RemnantFaction(ResourceLocation id) {
+	public RemnantFaction(Identifier id) {
 		super(id);
 	}
 

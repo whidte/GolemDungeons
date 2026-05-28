@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:blaze_powder"
-    },
-    "C": {
-      "item": "minecraft:lava_bucket"
-    },
-    "E": {
-      "item": "golemdungeons:flame_sword"
-    }
+    "B": "minecraft:blaze_powder",
+    "C": "minecraft:lava_bucket",
+    "E": "golemdungeons:flame_sword"
   },
   "pattern": [
     " B ",
@@ -18,7 +12,6 @@
     " C "
   ],
   "result": {
-    "count": 1,
     "id": "golemdungeons:flame_core"
   }
 }

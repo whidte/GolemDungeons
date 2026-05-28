@@ -9,23 +9,20 @@ import dev.xkmc.modulargolems.content.entity.common.SweepGolemEntity;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.random.SimpleWeightedRandomList;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.FireworkExplosion;
 import net.minecraft.world.item.component.Fireworks;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -59,11 +56,15 @@ public class EquipmentConfig extends BaseConfig {
 		return this;
 	}
 
+	public EquipmentConfig add(EquipmentSlot slot, int weight) {
+		return add(slot, new EquipmentEntry(weight));
+	}
+
 	public EquipmentConfig add(EquipmentSlot slot, int weight, ItemLike stack) {
 		return add(slot, new EquipmentEntry(weight, stack.asItem()));
 	}
 
-	public EquipmentConfig add(EquipmentSlot slot, int weight, ItemStack stack) {
+	public EquipmentConfig add(EquipmentSlot slot, int weight, ItemStackTemplate stack) {
 		return add(slot, new EquipmentEntry(weight, stack));
 	}
 
@@ -72,44 +73,48 @@ public class EquipmentConfig extends BaseConfig {
 	}
 
 	public EquipmentConfig add(EquipmentSlot slot, int weight, ItemLike stack, int enchantLevel, float dropChance) {
-		return add(slot, new EquipmentEntry(weight, new ItemStack(stack.asItem()), enchantLevel, dropChance));
+		return add(slot, new EquipmentEntry(weight, new ItemStackTemplate(stack.asItem()), enchantLevel, dropChance));
 	}
 
-	public EquipmentConfig add(EquipmentSlot slot, int weight, ItemStack stack, int enchantLevel) {
+	public EquipmentConfig add(EquipmentSlot slot, int weight, ItemStackTemplate stack, int enchantLevel) {
 		return add(slot, new EquipmentEntry(weight, stack, enchantLevel));
 	}
 
-	public EquipmentConfig add(EquipmentSlot slot, int weight, ItemStack stack, int enchantLevel, float dropChance) {
+	public EquipmentConfig add(EquipmentSlot slot, int weight, ItemStackTemplate stack, int enchantLevel, float dropChance) {
 		return add(slot, new EquipmentEntry(weight, stack, enchantLevel, dropChance));
 	}
 
-	public record EquipmentEntry(int weight, ItemStack stack, int enchantLevel, float dropChance) {
+	public record EquipmentEntry(int weight, @Nullable ItemStackTemplate stack, int enchantLevel, float dropChance) {
 
-		public EquipmentEntry(int weight, Item stack) {
-			this(weight, new ItemStack(stack));
+		public EquipmentEntry(int weight) {
+			this(weight, null, 0, 0);
 		}
 
-		public EquipmentEntry(int weight, ItemStack stack) {
+		public EquipmentEntry(int weight, Item stack) {
+			this(weight, new ItemStackTemplate(stack));
+		}
+
+		public EquipmentEntry(int weight, ItemStackTemplate stack) {
 			this(weight, stack, 0);
 		}
 
 		public EquipmentEntry(int weight, Item stack, int level) {
-			this(weight, new ItemStack(stack), level);
+			this(weight, new ItemStackTemplate(stack), level);
 		}
 
-		public EquipmentEntry(int weight, ItemStack stack, int level) {
+		public EquipmentEntry(int weight, ItemStackTemplate stack, int level) {
 			this(weight, stack, level, 0.085f);
 		}
 
 		public ItemStack get(RegistryAccess access, RandomSource r) {
-			if (stack.is(Items.FIREWORK_ROCKET)) {
+			if (stack != null && stack.is(Items.FIREWORK_ROCKET)) {
 				int n = enchantLevel <= 1 ? 1 : r.nextInt(enchantLevel) + 1;
 				return getRocket(r, Mth.clamp(n, 1, 7));
 			}
-			var ans = stack.copy();
-			if (stack.isEnchantable() && enchantLevel > 0) {
-				EnchantmentHelper.enchantItem(r, stack, enchantLevel, access,
-						access.registryOrThrow(Registries.ENCHANTMENT).getTag(EnchantmentTags.ON_MOB_SPAWN_EQUIPMENT));
+			var ans = stack == null ? ItemStack.EMPTY : stack.create();
+			if (ans.isEnchantable() && enchantLevel > 0) {
+				EnchantmentHelper.enchantItem(r, ans, enchantLevel, access,
+						access.get(EnchantmentTags.ON_MOB_SPAWN_EQUIPMENT));
 			}
 			return ans;
 		}
@@ -152,13 +157,13 @@ public class EquipmentConfig extends BaseConfig {
 
 	public static class EquipmentSetInfo<T> {
 
-		private final Map<T, SimpleWeightedRandomList<EquipmentEntry>> itemTable = new LinkedHashMap<>();
+		private final Map<T, WeightedList<EquipmentEntry>> itemTable = new LinkedHashMap<>();
 		private final Applicator<T> applicator;
 
 		private EquipmentSetInfo(Applicator<T> applicator, LinkedHashMap<T, ArrayList<EquipmentEntry>> items) {
 			this.applicator = applicator;
 			for (var ent : items.entrySet()) {
-				var builder = SimpleWeightedRandomList.<EquipmentEntry>builder();
+				var builder = WeightedList.<EquipmentEntry>builder();
 				for (var e : ent.getValue())
 					if (e.weight() > 0)
 						builder.add(e, e.weight());
@@ -168,7 +173,7 @@ public class EquipmentConfig extends BaseConfig {
 
 		public void apply(LivingEntity e, RandomSource r) {
 			for (var slot : itemTable.entrySet()) {
-				var item = slot.getValue().getRandomValue(r);
+				var item = slot.getValue().getRandom(r);
 				if (item.isEmpty()) continue;
 				var stack = item.get().get(e.registryAccess(), r);
 				applicator.set(e, slot.getKey(), item.get(), stack);

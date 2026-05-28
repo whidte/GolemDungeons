@@ -4,15 +4,15 @@ import dev.xkmc.golemdungeons.content.spawner.GolemTrialBlockEntity;
 import dev.xkmc.l2itemselector.overlay.OverlayUtil;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.LayeredDraw;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.client.gui.GuiLayer;
 
-public class TrialOverlay implements LayeredDraw.Layer {
+public class TrialOverlay implements GuiLayer {
 
 	@Override
-	public void render(GuiGraphics g, DeltaTracker deltaTracker) {
+	public void render(GuiGraphicsExtractor g, DeltaTracker deltaTracker) {
 		if (Minecraft.getInstance().screen != null) return;
 		ClientLevel level = Minecraft.getInstance().level;
 		var player = Minecraft.getInstance().player;

@@ -1,18 +1,6 @@
 {
-  "base": {
-    "parent": "modulargolems:item/battle_axe",
-    "textures": {
-      "layer0": "golemdungeons:item/equipments/sculk_golem_scythe"
-    }
-  },
-  "gui_light": "front",
-  "loader": "neoforge:separate_transforms",
-  "perspectives": {
-    "gui": {
-      "parent": "minecraft:item/generated",
-      "textures": {
-        "layer0": "golemdungeons:item/equipments/sculk_golem_scythe_icon"
-      }
-    }
+  "parent": "modulargolems:item/battle_axe",
+  "textures": {
+    "layer0": "golemdungeons:item/equipments/sculk_golem_scythe"
   }
 }

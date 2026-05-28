@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "item": "modulargolems:metal_golem_template"
-    },
-    "B": {
-      "item": "minecraft:raw_copper"
-    },
-    "E": {
-      "item": "minecraft:ender_eye"
-    }
+    "A": "modulargolems:metal_golem_template",
+    "B": "minecraft:raw_copper",
+    "E": "minecraft:ender_eye"
   },
   "pattern": [
     " A ",
@@ -18,7 +12,6 @@
     " B "
   ],
   "result": {
-    "count": 1,
     "id": "golemdungeons:eye_of_ancient_factory"
   }
 }

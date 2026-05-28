@@ -1,10 +1,6 @@
 package dev.xkmc.golemdungeons.init;
 
 import com.tterrag.registrate.providers.ProviderType;
-import dev.xkmc.golemdungeons.compat.cataclysm.CataclysmEventHandler;
-import dev.xkmc.golemdungeons.compat.cataclysm.CataclysmFactions;
-import dev.xkmc.golemdungeons.compat.cataclysm.CataclysmModEventHandler;
-import dev.xkmc.golemdungeons.compat.twilightforest.TwilightFactions;
 import dev.xkmc.golemdungeons.content.config.EquipmentConfig;
 import dev.xkmc.golemdungeons.content.config.SpawnConfig;
 import dev.xkmc.golemdungeons.content.config.TrialConfig;
@@ -25,17 +21,13 @@ import dev.xkmc.l2core.serial.config.ConfigTypeEntry;
 import dev.xkmc.l2core.serial.config.PacketHandlerWithConfig;
 import dev.xkmc.l2damagetracker.contents.attack.AttackEventHandler;
 import dev.xkmc.l2itemselector.select.item.IItemSelector;
-import dev.xkmc.modulargolems.compat.materials.cataclysm.CataDispatch;
-import dev.xkmc.modulargolems.compat.materials.twilightforest.TFDispatch;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import org.apache.logging.log4j.LogManager;
@@ -43,7 +35,7 @@ import org.apache.logging.log4j.Logger;
 
 // The value here should match an entry in the META-INF/mods.toml file
 @Mod(GolemDungeons.MODID)
-@EventBusSubscriber(modid = GolemDungeons.MODID, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = GolemDungeons.MODID)
 public class GolemDungeons {
 
 	public static final String MODID = "golemdungeons";
@@ -66,10 +58,13 @@ public class GolemDungeons {
 		GDTriggers.register();
 		GDConfig.init();
 		AttackEventHandler.register(3513, new GDAttackListener());
-		if (ModList.get().isLoaded(CataDispatch.MODID)) {
+		//TODO Cata compat
+		/*if (ModList.get().isLoaded(CataDispatch.MODID)) {
 			NeoForge.EVENT_BUS.register(CataclysmEventHandler.class);
 			bus.register(CataclysmModEventHandler.class);
 		}
+
+		 */
 	}
 
 	@SubscribeEvent
@@ -81,6 +76,8 @@ public class GolemDungeons {
 		event.enqueueWork(() -> {
 			DungeonFactionRegistry.register();
 			IItemSelector.register(new SummonWandSelector(GolemDungeons.MODID));
+			//TODO compat
+			/*
 			if (ModList.get().isLoaded(CataDispatch.MODID)) {
 				CataclysmFactions.register();
 				IItemSelector.register(new SummonWandSelector(CataDispatch.MODID));
@@ -89,11 +86,13 @@ public class GolemDungeons {
 				TwilightFactions.register();
 				//IItemSelector.register(new SummonWandSelector(CataDispatch.MODID));
 			}
+
+			 */
 		});
 	}
 
 	@SubscribeEvent(priority = EventPriority.HIGH)
-	public static void gatherData(GatherDataEvent event) {
+	public static void gatherData(GatherDataEvent.Client event) {
 		REGISTRATE.addDataGenerator(ProviderType.LANG, GDLang::genLang);
 		REGISTRATE.addDataGenerator(ProviderType.LOOT, GDLootGen::genLoot);
 		REGISTRATE.addDataGenerator(ProviderType.RECIPE, GDRecipeGen::genRecipe);
@@ -103,19 +102,18 @@ public class GolemDungeons {
 		REGISTRATE.addDataGenerator(GDTagGen.STRUCTURE_TAG, GDTagGen::genStructureTag);
 		var init = REGISTRATE.getDataGenInitializer();
 		GDStructureGen.add(init);
-		init.addDependency(ProviderType.RECIPE, ProviderType.DYNAMIC);
+		init.addDependency(ProviderType.RECIPE_RUNNER, ProviderType.DYNAMIC);
 		init.addDependency(GDTagGen.STRUCTURE_TAG, ProviderType.DYNAMIC);
 		new GDDamageTypes(REGISTRATE).generate();
 		var gen = event.getGenerator();
 		var output = gen.getPackOutput();
 		var pvd = event.getLookupProvider();
-		var server = event.includeServer();
-		gen.addProvider(server, new GDConfigGen(gen, pvd));
-		gen.addProvider(server, new GDGLMGen(output, pvd));
+		gen.addProvider(true, new GDConfigGen(gen, pvd));
+		gen.addProvider(true, new GDGLMGen(output, pvd));
 	}
 
-	public static ResourceLocation loc(String id) {
-		return ResourceLocation.fromNamespaceAndPath(MODID, id);
+	public static Identifier loc(String id) {
+		return Identifier.fromNamespaceAndPath(MODID, id);
 	}
 
 }

@@ -6,7 +6,6 @@
         "dropChance": 0.085,
         "enchantLevel": 20,
         "stack": {
-          "count": 1,
           "id": "minecraft:diamond_chestplate"
         },
         "weight": 20
@@ -15,7 +14,6 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
-          "count": 1,
           "id": "minecraft:iron_chestplate"
         },
         "weight": 100
@@ -26,7 +24,6 @@
         "dropChance": 0.085,
         "enchantLevel": 20,
         "stack": {
-          "count": 1,
           "id": "minecraft:diamond_boots"
         },
         "weight": 20
@@ -35,7 +32,6 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
-          "count": 1,
           "id": "minecraft:iron_boots"
         },
         "weight": 100
@@ -46,7 +42,6 @@
         "dropChance": 0.085,
         "enchantLevel": 20,
         "stack": {
-          "count": 1,
           "id": "minecraft:diamond_helmet"
         },
         "weight": 20
@@ -55,7 +50,6 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
-          "count": 1,
           "id": "minecraft:iron_helmet"
         },
         "weight": 100
@@ -66,7 +60,6 @@
         "dropChance": 0.085,
         "enchantLevel": 20,
         "stack": {
-          "count": 1,
           "id": "minecraft:diamond_leggings"
         },
         "weight": 20
@@ -75,7 +68,6 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
-          "count": 1,
           "id": "minecraft:iron_leggings"
         },
         "weight": 100

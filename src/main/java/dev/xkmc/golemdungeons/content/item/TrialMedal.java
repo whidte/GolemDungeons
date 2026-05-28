@@ -3,18 +3,15 @@ package dev.xkmc.golemdungeons.content.item;
 import dev.xkmc.golemdungeons.content.spawner.GolemTrialBlock;
 import dev.xkmc.golemdungeons.content.spawner.GolemTrialBlockEntity;
 import dev.xkmc.golemdungeons.init.data.GDLang;
-import dev.xkmc.modulargolems.compat.materials.cataclysm.CataDispatch;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.Level;
-import net.neoforged.fml.ModList;
-import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
+import java.util.function.Consumer;
 
 public class TrialMedal extends Item {
 
@@ -39,10 +36,9 @@ public class TrialMedal extends Item {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> list, TooltipFlag flag) {
-		list.add(GDLang.TRIAL_MEDAL.get());
-		if (ModList.get().isLoaded(CataDispatch.MODID)) {
-			list.add(GDLang.TRIAL_MEDAL_CATA.get());
-		}
+	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay disp, Consumer<Component> list, TooltipFlag flag) {
+		list.accept(GDLang.TRIAL_MEDAL.get());
+		//TODO Cata compat
+		//if (ModList.get().isLoaded(CataDispatch.MODID)) list.add(GDLang.TRIAL_MEDAL_CATA.get());
 	}
 }

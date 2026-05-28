@@ -3,7 +3,6 @@ package dev.xkmc.golemdungeons.init.reg;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.entry.ItemEntry;
-import dev.xkmc.golemdungeons.compat.twilightforest.TwilightGDRegistry;
 import dev.xkmc.golemdungeons.content.client.GDModelPaths;
 import dev.xkmc.golemdungeons.content.equipments.AncientForge;
 import dev.xkmc.golemdungeons.content.equipments.FlameSword;
@@ -16,6 +15,7 @@ import dev.xkmc.golemdungeons.content.spawner.GolemTrialBlockEntity;
 import dev.xkmc.golemdungeons.content.spawner.GolemTrialRenderer;
 import dev.xkmc.golemdungeons.init.GolemDungeons;
 import dev.xkmc.golemdungeons.init.data.GDLang;
+import dev.xkmc.golemdungeons.init.data.GDModelGen;
 import dev.xkmc.golemdungeons.init.data.structure.GDStructureGen;
 import dev.xkmc.l2core.init.reg.registrate.SimpleEntry;
 import dev.xkmc.l2core.init.reg.simple.DCReg;
@@ -23,18 +23,17 @@ import dev.xkmc.l2core.init.reg.simple.DCVal;
 import dev.xkmc.l2itemselector.init.data.L2ISTagGen;
 import dev.xkmc.l2modularblock.core.BlockTemplates;
 import dev.xkmc.l2modularblock.core.DelegateBlock;
-import dev.xkmc.modulargolems.compat.materials.twilightforest.TFDispatch;
 import dev.xkmc.modulargolems.content.item.equipments.MetalGolemArmorItem;
 import dev.xkmc.modulargolems.init.material.VanillaGolemWeaponMaterial;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Unit;
-import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
-import net.neoforged.fml.ModList;
+import net.minecraft.world.item.equipment.ArmorType;
 
 import static dev.xkmc.golemdungeons.init.GolemDungeons.REGISTRATE;
 
@@ -64,7 +63,7 @@ public class GDItems {
 	private static final DCReg DC = DCReg.of(GolemDungeons.REG);
 	public static final DCVal<Unit> MEDAL = DC.unit("medal");
 	public static final DCVal<String> MODID = DC.str("modid");
-	public static final DCVal<ResourceLocation> TRIAL = DC.loc("trial");
+	public static final DCVal<Identifier> TRIAL = DC.loc("trial");
 
 	static {
 
@@ -103,16 +102,19 @@ public class GDItems {
 		SCULK_SCYTHE = SculkScythe.buildItem("sculk_golem_scythe", VanillaGolemWeaponMaterial.NETHERITE);
 
 		SAMURAI_HELMET = REGISTRATE.item("samurai_golem_helmet", p -> new MetalGolemArmorItem(p.stacksTo(1),
-						ArmorItem.Type.HELMET, 9, 5, GDModelPaths.SAMURAI_HELMET))
-				.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/equipments/" + ctx.getName())))
+						ArmorType.HELMET, 9, 5, GDModelPaths.SAMURAI_HELMET))
+				.model(() -> (ctx, pvd) ->
+						pvd.generateFlatItem(ctx.get(), new Material(pvd.modLoc("item/equipments/" + ctx.getName()))))
 				.tag(ItemTags.HEAD_ARMOR_ENCHANTABLE).defaultLang().register();
 		SAMURAI_CHESTPLATE = REGISTRATE.item("samurai_golem_chestplate", p -> new MetalGolemArmorItem(p.stacksTo(1),
-						ArmorItem.Type.CHESTPLATE, 12, 5, GDModelPaths.SAMURAI_CHESTPLATE))
-				.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/equipments/" + ctx.getName())))
+						ArmorType.CHESTPLATE, 12, 5, GDModelPaths.SAMURAI_CHESTPLATE))
+				.model(() -> (ctx, pvd) ->
+						pvd.generateFlatItem(ctx.get(), new Material(pvd.modLoc("item/equipments/" + ctx.getName()))))
 				.tag(ItemTags.CHEST_ARMOR_ENCHANTABLE).defaultLang().register();
 		SAMURAI_SHINGUARD = REGISTRATE.item("samurai_golem_shinguard", p -> new MetalGolemArmorItem(p.stacksTo(1),
-						ArmorItem.Type.LEGGINGS, 7, 5, GDModelPaths.SAMURAI_LEGGING))
-				.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/equipments/" + ctx.getName())))
+						ArmorType.LEGGINGS, 7, 5, GDModelPaths.SAMURAI_LEGGING))
+				.model(() -> (ctx, pvd) ->
+						pvd.generateFlatItem(ctx.get(), new Material(pvd.modLoc("item/equipments/" + ctx.getName()))))
 				.tag(ItemTags.LEG_ARMOR_ENCHANTABLE).defaultLang().register();
 
 		SUMMON = REGISTRATE.item("hostile_summon_wand", HostileSummonWand::new)
@@ -124,7 +126,7 @@ public class GDItems {
 		SPAWNER = REGISTRATE.block("golem_spawner", p -> DelegateBlock.newBaseBlock(p,
 						BlockTemplates.HORIZONTAL, new GolemTrialBlock(), GolemTrialBlock.TE))
 				.properties(p -> p.noOcclusion().strength(50, 1200).requiresCorrectToolForDrops().noLootTable())
-				.blockstate(GolemTrialBlock::buildStates)
+				.blockstate(() -> GDModelGen::buildTrialBlock)
 				.simpleItem()
 				.tag(BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_DIAMOND_TOOL)
 				.register();
@@ -134,9 +136,8 @@ public class GDItems {
 				.renderer(() -> GolemTrialRenderer::new)
 				.register();
 
-		if (ModList.get().isLoaded(TFDispatch.MODID)) {
-			TwilightGDRegistry.register();
-		}
+		//TODO TF compat
+		//if (ModList.get().isLoaded(TFDispatch.MODID)) TwilightGDRegistry.register();
 
 	}
 

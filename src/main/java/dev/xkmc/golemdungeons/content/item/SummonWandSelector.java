@@ -3,7 +3,7 @@ package dev.xkmc.golemdungeons.content.item;
 import dev.xkmc.golemdungeons.init.GolemDungeons;
 import dev.xkmc.golemdungeons.init.reg.GDItems;
 import dev.xkmc.l2itemselector.select.item.IItemSelector;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
@@ -23,9 +23,9 @@ public class SummonWandSelector extends IItemSelector {
 		return stack.is(GDItems.SUMMON.get()) && HostileSummonWand.getModid(stack).equals(modid);
 	}
 
-	public static List<ResourceLocation> getAll(String modid) {
+	public static List<Identifier> getAll(String modid) {
 		var all = GolemDungeons.SPAWN.getAll();
-		var ans = new ArrayList<ResourceLocation>();
+		var ans = new ArrayList<Identifier>();
 		for (var e : all) {
 			if (e.getID().getNamespace().equals(modid) && e.targetTrial != null)
 				ans.add(e.getID());

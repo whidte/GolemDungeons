@@ -13,7 +13,7 @@ import dev.xkmc.modulargolems.init.material.GolemWeaponType;
 import dev.xkmc.modulargolems.init.material.VanillaGolemWeaponMaterial;
 import dev.xkmc.modulargolems.init.registrate.GolemItems;
 import dev.xkmc.modulargolems.init.registrate.GolemTypes;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Items;
@@ -21,57 +21,57 @@ import net.minecraft.world.item.alchemy.Potions;
 
 public class FactoryGolemSpawn extends AbstractGolemSpawn {
 
-	public static final ResourceLocation ITEM_LARGE_ARMOR = GolemDungeons.loc("factory_large_armor");
-	public static final ResourceLocation ITEM_LARGE_ARMOR_BETTER = GolemDungeons.loc("factory_large_armor_better");
-	public static final ResourceLocation ITEM_LARGE_WEAPON = GolemDungeons.loc("factory_large_weapon");
-	public static final ResourceLocation ITEM_LARGE_WEAPON_BETTER = GolemDungeons.loc("factory_large_weapon_better");
-	public static final ResourceLocation ITEM_HUMANOID_ARMOR_MISC = GolemDungeons.loc("factory_humanoid_armor_misc");
-	public static final ResourceLocation ITEM_HUMANOID_ARMOR_CHAIN = GolemDungeons.loc("factory_humanoid_armor_chain");
-	public static final ResourceLocation ITEM_HUMANOID_ARMOR_GOLD = GolemDungeons.loc("factory_humanoid_armor_gold");
-	public static final ResourceLocation ITEM_HUMANOID_MELEE = GolemDungeons.loc("factory_humanoid_weapon_melee");
-	public static final ResourceLocation ITEM_HUMANOID_BOW = GolemDungeons.loc("factory_humanoid_weapon_bow");
-	public static final ResourceLocation ITEM_HUMANOID_TIPPED = GolemDungeons.loc("factory_humanoid_weapon_tipped_arrow");
-	public static final ResourceLocation ITEM_HUMANOID_ROCKET = GolemDungeons.loc("factory_humanoid_weapon_rocket_crossbow");
-	public static final ResourceLocation ITEM_HORSE_ARMOR = GolemDungeons.loc("factory_horse_armor");
+	public static final Identifier ITEM_LARGE_ARMOR = GolemDungeons.loc("factory_large_armor");
+	public static final Identifier ITEM_LARGE_ARMOR_BETTER = GolemDungeons.loc("factory_large_armor_better");
+	public static final Identifier ITEM_LARGE_WEAPON = GolemDungeons.loc("factory_large_weapon");
+	public static final Identifier ITEM_LARGE_WEAPON_BETTER = GolemDungeons.loc("factory_large_weapon_better");
+	public static final Identifier ITEM_HUMANOID_ARMOR_MISC = GolemDungeons.loc("factory_humanoid_armor_misc");
+	public static final Identifier ITEM_HUMANOID_ARMOR_CHAIN = GolemDungeons.loc("factory_humanoid_armor_chain");
+	public static final Identifier ITEM_HUMANOID_ARMOR_GOLD = GolemDungeons.loc("factory_humanoid_armor_gold");
+	public static final Identifier ITEM_HUMANOID_MELEE = GolemDungeons.loc("factory_humanoid_weapon_melee");
+	public static final Identifier ITEM_HUMANOID_BOW = GolemDungeons.loc("factory_humanoid_weapon_bow");
+	public static final Identifier ITEM_HUMANOID_TIPPED = GolemDungeons.loc("factory_humanoid_weapon_tipped_arrow");
+	public static final Identifier ITEM_HUMANOID_ROCKET = GolemDungeons.loc("factory_humanoid_weapon_rocket_crossbow");
+	public static final Identifier ITEM_HORSE_ARMOR = GolemDungeons.loc("factory_horse_armor");
 
-	public static final ResourceLocation FACTORY_ALL = GolemDungeons.loc("factory_remnant");
+	public static final Identifier FACTORY_ALL = GolemDungeons.loc("factory_remnant");
 
-	public static final ResourceLocation LARGE_1 = GolemDungeons.loc("factory_large_1");
-	public static final ResourceLocation LARGE_2 = GolemDungeons.loc("factory_large_2");
-	public static final ResourceLocation LARGE_3 = GolemDungeons.loc("factory_large_3");
+	public static final Identifier LARGE_1 = GolemDungeons.loc("factory_large_1");
+	public static final Identifier LARGE_2 = GolemDungeons.loc("factory_large_2");
+	public static final Identifier LARGE_3 = GolemDungeons.loc("factory_large_3");
 
-	public static final ResourceLocation HUMANOID_BASIC = GolemDungeons.loc("factory_humanoid_basic");
-	public static final ResourceLocation HUMANOID_MELEE = GolemDungeons.loc("factory_humanoid_melee");
-	public static final ResourceLocation HUMANOID_RANGED = GolemDungeons.loc("factory_humanoid_ranged");
-	public static final ResourceLocation HUMANOID_TIPPED = GolemDungeons.loc("factory_humanoid_tipped");
-	public static final ResourceLocation HUMANOID_ROCKET = GolemDungeons.loc("factory_humanoid_rocket");
+	public static final Identifier HUMANOID_BASIC = GolemDungeons.loc("factory_humanoid_basic");
+	public static final Identifier HUMANOID_MELEE = GolemDungeons.loc("factory_humanoid_melee");
+	public static final Identifier HUMANOID_RANGED = GolemDungeons.loc("factory_humanoid_ranged");
+	public static final Identifier HUMANOID_TIPPED = GolemDungeons.loc("factory_humanoid_tipped");
+	public static final Identifier HUMANOID_ROCKET = GolemDungeons.loc("factory_humanoid_rocket");
 
 	public static void add(ConfigDataProvider.Collector map) {
 
 		// metal golem equipments
 		{
 			map.add(GolemDungeons.ITEMS, ITEM_LARGE_ARMOR, new EquipmentConfig()
-					.add(EquipmentSlot.HEAD, 100, Items.AIR)
+					.add(EquipmentSlot.HEAD, 100)
 					.add(EquipmentSlot.HEAD, 20, GolemItems.GOLEMGUARD_HELMET, 20)
-					.add(EquipmentSlot.CHEST, 100, Items.AIR)
+					.add(EquipmentSlot.CHEST, 100)
 					.add(EquipmentSlot.CHEST, 20, GolemItems.GOLEMGUARD_CHESTPLATE, 20)
-					.add(EquipmentSlot.LEGS, 100, Items.AIR)
+					.add(EquipmentSlot.LEGS, 100)
 					.add(EquipmentSlot.LEGS, 20, GolemItems.GOLEMGUARD_SHINGUARD, 20)
 			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_LARGE_WEAPON, new EquipmentConfig()
-					.add(EquipmentSlot.MAINHAND, 100, Items.AIR)
+					.add(EquipmentSlot.MAINHAND, 100)
 					.add(EquipmentSlot.MAINHAND, 50, getWeapon(VanillaGolemWeaponMaterial.IRON, GolemWeaponType.AXE), 20)
 					.add(EquipmentSlot.MAINHAND, 50, getWeapon(VanillaGolemWeaponMaterial.IRON, GolemWeaponType.SWORD), 20)
 					.add(EquipmentSlot.MAINHAND, 50, getWeapon(VanillaGolemWeaponMaterial.IRON, GolemWeaponType.SPEAR), 20)
 			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_LARGE_ARMOR_BETTER, new EquipmentConfig()
-					.add(EquipmentSlot.HEAD, 50, Items.AIR)
+					.add(EquipmentSlot.HEAD, 50)
 					.add(EquipmentSlot.HEAD, 100, GolemItems.GOLEMGUARD_HELMET, 20)
-					.add(EquipmentSlot.CHEST, 50, Items.AIR)
+					.add(EquipmentSlot.CHEST, 50)
 					.add(EquipmentSlot.CHEST, 100, GolemItems.GOLEMGUARD_CHESTPLATE, 20)
-					.add(EquipmentSlot.LEGS, 50, Items.AIR)
+					.add(EquipmentSlot.LEGS, 50)
 					.add(EquipmentSlot.LEGS, 100, GolemItems.GOLEMGUARD_SHINGUARD, 20)
 			);
 
@@ -86,10 +86,10 @@ public class FactoryGolemSpawn extends AbstractGolemSpawn {
 		// humanoid armors
 		{
 			map.add(GolemDungeons.ITEMS, ITEM_HUMANOID_ARMOR_MISC, new EquipmentConfig()
-					.add(EquipmentSlot.HEAD, 100, Items.AIR)
-					.add(EquipmentSlot.CHEST, 100, Items.AIR)
-					.add(EquipmentSlot.LEGS, 100, Items.AIR)
-					.add(EquipmentSlot.FEET, 100, Items.AIR)
+					.add(EquipmentSlot.HEAD, 100)
+					.add(EquipmentSlot.CHEST, 100)
+					.add(EquipmentSlot.LEGS, 100)
+					.add(EquipmentSlot.FEET, 100)
 					.add(EquipmentSlot.HEAD, 20, Items.DIAMOND_HELMET, 10)
 					.add(EquipmentSlot.CHEST, 20, Items.DIAMOND_CHESTPLATE, 10)
 					.add(EquipmentSlot.LEGS, 20, Items.DIAMOND_LEGGINGS, 10)
@@ -123,7 +123,7 @@ public class FactoryGolemSpawn extends AbstractGolemSpawn {
 			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_HORSE_ARMOR, new EquipmentConfig()
-					.add(EquipmentSlot.CHEST, 100, Items.AIR)
+					.add(EquipmentSlot.CHEST, 100)
 					.add(EquipmentSlot.CHEST, 30, Items.LEATHER_HORSE_ARMOR)
 					.add(EquipmentSlot.CHEST, 40, Items.IRON_HORSE_ARMOR)
 					.add(EquipmentSlot.CHEST, 30, Items.GOLDEN_HORSE_ARMOR)
@@ -143,7 +143,7 @@ public class FactoryGolemSpawn extends AbstractGolemSpawn {
 					.add(EquipmentSlot.MAINHAND, 50, Items.IRON_PICKAXE, 10)
 					.add(EquipmentSlot.MAINHAND, 150, Items.TRIDENT, 10)
 					.add(EquipmentSlot.OFFHAND, 100, Items.SHIELD, 20)
-					.add(EquipmentSlot.OFFHAND, 100, Items.AIR)
+					.add(EquipmentSlot.OFFHAND, 100)
 			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_HUMANOID_BOW, new EquipmentConfig()

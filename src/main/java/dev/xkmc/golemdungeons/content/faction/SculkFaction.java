@@ -4,13 +4,14 @@ import dev.xkmc.l2serial.util.LazyFunction;
 import dev.xkmc.modulargolems.content.entity.common.AbstractGolemEntity;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.world.level.block.entity.BannerPatterns;
@@ -30,11 +31,11 @@ public class SculkFaction extends DungeonFaction {
 				new BannerPatternLayers.Layer(reg.getOrThrow(BannerPatterns.SKULL), DyeColor.CYAN),
 				new BannerPatternLayers.Layer(reg.getOrThrow(BannerPatterns.CREEPER), DyeColor.BLACK)
 		)));
-		stack.set(DataComponents.HIDE_ADDITIONAL_TOOLTIP, Unit.INSTANCE);
+		stack.set(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT.withHidden(DataComponents.BANNER_PATTERNS, true));
 		return stack;
 	});
 
-	public SculkFaction(ResourceLocation id) {
+	public SculkFaction(Identifier id) {
 		super(id);
 	}
 

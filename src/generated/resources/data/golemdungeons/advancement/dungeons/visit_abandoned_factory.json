@@ -24,7 +24,6 @@
       "translate": "advancements.golemdungeons.dungeons.visit_abandoned_factory.description"
     },
     "icon": {
-      "count": 1,
       "id": "golemdungeons:eye_of_ancient_factory"
     },
     "show_toast": false,

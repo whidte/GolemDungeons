@@ -8,7 +8,7 @@ import dev.xkmc.l2serial.serialization.marker.SerialClass;
 import dev.xkmc.l2serial.serialization.marker.SerialField;
 import dev.xkmc.modulargolems.content.entity.common.AbstractGolemEntity;
 import dev.xkmc.modulargolems.content.entity.mode.GolemModes;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.bossevents.CustomBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.BossEvent;
@@ -29,7 +29,7 @@ public class TrialData {
 
 	@Nullable
 	@SerialField
-	private ResourceLocation id;
+	private Identifier id;
 
 	@SerialField
 	private int wave = 0, entryCount = 0, entryIndex = 0, toSummon = 0, mobIndex = 0, totalMob = 0;
@@ -131,7 +131,7 @@ public class TrialData {
 		nextAction = time + WAVE_DELAY;
 	}
 
-	public void start(TrialTicker be, long time, ResourceLocation trial, TrialConfig config) {
+	public void start(TrialTicker be, long time, Identifier trial, TrialConfig config) {
 		trialGolems.clear();
 		this.id = trial;
 		this.config = config;

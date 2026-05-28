@@ -1,18 +1,6 @@
 {
-  "base": {
-    "parent": "modulargolems:item/long_weapon",
-    "textures": {
-      "layer0": "golemdungeons:item/equipments/ancient_forge"
-    }
-  },
-  "gui_light": "front",
-  "loader": "neoforge:separate_transforms",
-  "perspectives": {
-    "gui": {
-      "parent": "minecraft:item/generated",
-      "textures": {
-        "layer0": "golemdungeons:item/equipments/ancient_forge_icon"
-      }
-    }
+  "parent": "modulargolems:item/long_weapon",
+  "textures": {
+    "layer0": "golemdungeons:item/equipments/ancient_forge"
   }
 }

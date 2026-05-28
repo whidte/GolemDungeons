@@ -2,7 +2,7 @@ package dev.xkmc.golemdungeons.content.faction;
 
 import dev.xkmc.modulargolems.content.entity.common.AbstractGolemEntity;
 import dev.xkmc.modulargolems.content.entity.hostile.HostileFaction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -12,7 +12,7 @@ import java.util.Optional;
 
 public class DungeonFaction extends HostileFaction {
 
-	public DungeonFaction(ResourceLocation id) {
+	public DungeonFaction(Identifier id) {
 		super(id);
 	}
 

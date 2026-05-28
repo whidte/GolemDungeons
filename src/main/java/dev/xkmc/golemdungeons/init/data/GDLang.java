@@ -1,22 +1,17 @@
 package dev.xkmc.golemdungeons.init.data;
 
 import com.tterrag.registrate.providers.RegistrateLangProvider;
-import dev.xkmc.golemdungeons.compat.cataclysm.data.CataclysmCompatData;
-import dev.xkmc.golemdungeons.compat.twilightforest.data.TwilightCompatData;
 import dev.xkmc.golemdungeons.init.GolemDungeons;
 import dev.xkmc.golemdungeons.init.data.spawn.FactoryGolemSpawn;
 import dev.xkmc.golemdungeons.init.data.spawn.IllagerGolemSpawn;
 import dev.xkmc.golemdungeons.init.data.spawn.PiglinGolemSpawn;
 import dev.xkmc.golemdungeons.init.data.spawn.SculkGolemSpawn;
-import dev.xkmc.modulargolems.compat.materials.cataclysm.CataDispatch;
-import dev.xkmc.modulargolems.compat.materials.twilightforest.TFDispatch;
 import dev.xkmc.modulargolems.init.ModularGolems;
 import net.minecraft.ChatFormatting;
-import net.minecraft.Util;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
-import net.neoforged.fml.ModList;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.Util;
 
 import javax.annotation.Nullable;
 import java.util.Locale;
@@ -67,7 +62,7 @@ public enum GDLang {
 		return Component.translatable(ModularGolems.MODID + "." + s);
 	}
 
-	public static MutableComponent fromTrial(ResourceLocation id) {
+	public static MutableComponent fromTrial(Identifier id) {
 		return Component.translatable(Util.makeDescriptionId("trial", id));
 	}
 
@@ -92,12 +87,14 @@ public enum GDLang {
 
 		pvd.add("trial_selector." + GolemDungeons.MODID, "Golem Dungeons");
 
-		if (ModList.get().isLoaded(CataDispatch.MODID)) {
+		//TODO compat
+	/*	if (ModList.get().isLoaded(CataDispatch.MODID)) {
 			CataclysmCompatData.genLang(pvd);
 		}
 		if (ModList.get().isLoaded(TFDispatch.MODID)) {
 			TwilightCompatData.genLang(pvd);
 		}
+	 */
 
 	}
 }

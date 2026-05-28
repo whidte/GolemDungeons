@@ -3,7 +3,7 @@ package dev.xkmc.golemdungeons.init.data.structure;
 import dev.xkmc.golemdungeons.content.structure.GDCustomPiece;
 import dev.xkmc.golemdungeons.content.structure.GDSimplePiece;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
 import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
@@ -36,6 +36,6 @@ public interface ElementFactory {
 				id, list, StructureTemplatePool.Projection.RIGID, TerrainAdjustment.BEARD_BOX, 0, height);
 	}
 
-	SinglePoolElement create(ResourceLocation id, Holder<StructureProcessorList> processors);
+	SinglePoolElement create(Identifier id, Holder<StructureProcessorList> processors);
 
 }

@@ -1,18 +1,6 @@
 {
   "values": [
     "golemdungeons:flame_sword",
-    "golemdungeons:sculk_golem_scythe",
-    {
-      "id": "golemdungeons:giant_ironwood_sword",
-      "required": false
-    },
-    {
-      "id": "golemdungeons:giant_knightmetal_sword",
-      "required": false
-    },
-    {
-      "id": "golemdungeons:giant_fiery_sword",
-      "required": false
-    }
+    "golemdungeons:sculk_golem_scythe"
   ]
 }

@@ -15,29 +15,32 @@ import dev.xkmc.modulargolems.init.material.GolemWeaponType;
 import dev.xkmc.modulargolems.init.material.VanillaGolemWeaponMaterial;
 import dev.xkmc.modulargolems.init.registrate.GolemItems;
 import dev.xkmc.modulargolems.init.registrate.GolemTypes;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 public class PiglinGolemSpawn extends AbstractGolemSpawn {
 
-	public static final ResourceLocation ITEM_LARGE_ARMOR = GolemDungeons.loc("piglin_large_armor");
-	public static final ResourceLocation ITEM_LARGE_WEAPON = GolemDungeons.loc("piglin_large_weapon");
-	public static final ResourceLocation ITEM_LARGE_BOW = GolemDungeons.loc("piglin_large_weapon_bow");
-	public static final ResourceLocation ITEM_LARGE_SHOULDER = GolemDungeons.loc("piglin_large_weapon_shoulder");
-	public static final ResourceLocation ITEM_HUMANOID_ARMOR = GolemDungeons.loc("piglin_humanoid_armor");
-	public static final ResourceLocation ITEM_HUMANOID_MELEE = GolemDungeons.loc("piglin_humanoid_weapon_melee");
-	public static final ResourceLocation ITEM_HUMANOID_CROSSBOW = GolemDungeons.loc("piglin_humanoid_weapon_crossbow");
+	public static final Identifier ITEM_LARGE_ARMOR = GolemDungeons.loc("piglin_large_armor");
+	public static final Identifier ITEM_LARGE_WEAPON = GolemDungeons.loc("piglin_large_weapon");
+	public static final Identifier ITEM_LARGE_BOW = GolemDungeons.loc("piglin_large_weapon_bow");
+	public static final Identifier ITEM_LARGE_SHOULDER = GolemDungeons.loc("piglin_large_weapon_shoulder");
+	public static final Identifier ITEM_HUMANOID_ARMOR = GolemDungeons.loc("piglin_humanoid_armor");
+	public static final Identifier ITEM_HUMANOID_MELEE = GolemDungeons.loc("piglin_humanoid_weapon_melee");
+	public static final Identifier ITEM_HUMANOID_CROSSBOW = GolemDungeons.loc("piglin_humanoid_weapon_crossbow");
 
-	public static final ResourceLocation PIGLIN_ALL = GolemDungeons.loc("piglin_legacy");
+	public static final Identifier PIGLIN_ALL = GolemDungeons.loc("piglin_legacy");
 
-	public static final ResourceLocation LARGE = GolemDungeons.loc("piglin_large_melee");
-	public static final ResourceLocation LARGE_BOW = GolemDungeons.loc("piglin_large_bow");
-	public static final ResourceLocation LARGE_SHOULDER = GolemDungeons.loc("piglin_large_shoulder");
-	public static final ResourceLocation HUMANOID_MELEE = GolemDungeons.loc("piglin_humanoid_melee");
-	public static final ResourceLocation HUMANOID_RANGED = GolemDungeons.loc("piglin_humanoid_ranged");
+	public static final Identifier LARGE = GolemDungeons.loc("piglin_large_melee");
+	public static final Identifier LARGE_BOW = GolemDungeons.loc("piglin_large_bow");
+	public static final Identifier LARGE_SHOULDER = GolemDungeons.loc("piglin_large_shoulder");
+	public static final Identifier HUMANOID_MELEE = GolemDungeons.loc("piglin_humanoid_melee");
+	public static final Identifier HUMANOID_RANGED = GolemDungeons.loc("piglin_humanoid_ranged");
 
 	public static void add(ConfigDataProvider.Collector map) {
 
@@ -56,9 +59,13 @@ public class PiglinGolemSpawn extends AbstractGolemSpawn {
 					.add(EquipmentSlot.MAINHAND, 50, GDItems.FLAME_SWORD.get(), 30, 2)
 			);
 
-			ItemStack bow = GolemItems.NETHERITE_BOW.asStack();
-			bow.enchant(GDConfigGen.resolve(Enchantments.POWER), 5);
-			bow.enchant(GDConfigGen.resolve(Enchantments.MULTISHOT), 1);
+			var ench = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
+			ench.set(GDConfigGen.resolve(Enchantments.POWER), 5);
+			ench.set(GDConfigGen.resolve(Enchantments.MULTISHOT), 1);
+			var patch = DataComponentPatch.builder()
+					.set(DataComponents.ENCHANTMENTS, ench.toImmutable())
+					.build();
+			ItemStackTemplate bow = new ItemStackTemplate(GolemItems.NETHERITE_BOW.get(), patch);
 
 			map.add(GolemDungeons.ITEMS, ITEM_LARGE_BOW, new EquipmentConfig()
 					.add(EquipmentSlot.MAINHAND, 100, bow)
@@ -68,16 +75,13 @@ public class PiglinGolemSpawn extends AbstractGolemSpawn {
 			map.add(GolemDungeons.ITEMS, ITEM_LARGE_SHOULDER, new EquipmentConfig()
 					.add(EquipmentSlot.MAINHAND, 100, bow)
 					.add(EquipmentSlot.OFFHAND, 100, Items.ARROW, 0)
+					.add(ExtraEquipmentSlot.LEFT_SHOULDER, new EquipmentConfig.EquipmentEntry(100))
+					.add(ExtraEquipmentSlot.RIGHT_SHOULDER, new EquipmentConfig.EquipmentEntry(100))
 					.add(ExtraEquipmentSlot.LEFT_SHOULDER, new EquipmentConfig.EquipmentEntry(
-							100, ItemStack.EMPTY))
+							100, GolemItems.FLAME_THROWER.get()))
 					.add(ExtraEquipmentSlot.RIGHT_SHOULDER, new EquipmentConfig.EquipmentEntry(
-							100, ItemStack.EMPTY))
-					.add(ExtraEquipmentSlot.LEFT_SHOULDER, new EquipmentConfig.EquipmentEntry(
-							100, GolemItems.FLAME_THROWER.asStack()))
-					.add(ExtraEquipmentSlot.RIGHT_SHOULDER, new EquipmentConfig.EquipmentEntry(
-							100, GolemItems.FLAME_THROWER.asStack()))
-					.add(ExtraEquipmentSlot.ARROW, new EquipmentConfig.EquipmentEntry(
-							70, ItemStack.EMPTY))
+							100, GolemItems.FLAME_THROWER.get()))
+					.add(ExtraEquipmentSlot.ARROW, new EquipmentConfig.EquipmentEntry(70))
 					.add(ExtraEquipmentSlot.ARROW, new EquipmentConfig.EquipmentEntry(
 							29, Items.FIRE_CHARGE))
 					.add(ExtraEquipmentSlot.ARROW, new EquipmentConfig.EquipmentEntry(

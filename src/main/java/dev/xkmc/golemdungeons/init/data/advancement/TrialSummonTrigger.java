@@ -4,12 +4,12 @@ import dev.xkmc.l2core.serial.advancements.BaseCriterion;
 import dev.xkmc.l2core.serial.advancements.BaseCriterionInstance;
 import dev.xkmc.l2serial.serialization.marker.SerialClass;
 import dev.xkmc.l2serial.serialization.marker.SerialField;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 
 public class TrialSummonTrigger extends BaseCriterion<TrialSummonTrigger.Ins, TrialSummonTrigger> {
 
-	public static Ins ins(ResourceLocation trial) {
+	public static Ins ins(Identifier trial) {
 		Ins ans = new Ins();
 		ans.trial = trial;
 		return ans;
@@ -19,7 +19,7 @@ public class TrialSummonTrigger extends BaseCriterion<TrialSummonTrigger.Ins, Tr
 		super(Ins.class);
 	}
 
-	public void trigger(ServerPlayer player, ResourceLocation trial) {
+	public void trigger(ServerPlayer player, Identifier trial) {
 		this.trigger(player, e -> trial.equals(e.trial));
 	}
 
@@ -27,7 +27,7 @@ public class TrialSummonTrigger extends BaseCriterion<TrialSummonTrigger.Ins, Tr
 	public static class Ins extends BaseCriterionInstance<Ins, TrialSummonTrigger> {
 
 		@SerialField
-		private ResourceLocation trial;
+		private Identifier trial;
 
 		public Ins() {
 			super(GDTriggers.SUMMON.get());

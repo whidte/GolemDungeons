@@ -2,7 +2,7 @@
   "additional": {
     "ARROW": [
       {
-        "dropChance": 0.085,
+        "dropChance": 0.0,
         "enchantLevel": 0,
         "weight": 70
       },
@@ -10,7 +10,6 @@
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
-          "count": 1,
           "id": "minecraft:fire_charge"
         },
         "weight": 29
@@ -19,7 +18,6 @@
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
-          "count": 1,
           "id": "minecraft:tnt"
         },
         "weight": 1
@@ -27,7 +25,7 @@
     ],
     "LEFT_SHOULDER": [
       {
-        "dropChance": 0.085,
+        "dropChance": 0.0,
         "enchantLevel": 0,
         "weight": 100
       },
@@ -35,7 +33,6 @@
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
-          "count": 1,
           "id": "modulargolems:flame_thrower"
         },
         "weight": 100
@@ -43,7 +40,7 @@
     ],
     "RIGHT_SHOULDER": [
       {
-        "dropChance": 0.085,
+        "dropChance": 0.0,
         "enchantLevel": 0,
         "weight": 100
       },
@@ -51,7 +48,6 @@
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
-          "count": 1,
           "id": "modulargolems:flame_thrower"
         },
         "weight": 100
@@ -66,13 +62,10 @@
         "stack": {
           "components": {
             "minecraft:enchantments": {
-              "levels": {
-                "minecraft:multishot": 1,
-                "minecraft:power": 5
-              }
+              "minecraft:multishot": 1,
+              "minecraft:power": 5
             }
           },
-          "count": 1,
           "id": "modulargolems:netherite_mecha_bow"
         },
         "weight": 100
@@ -83,7 +76,6 @@
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
-          "count": 1,
           "id": "minecraft:arrow"
         },
         "weight": 100
