@@ -22,7 +22,7 @@ public class DungeonFaction extends HostileFaction {
 		list.add(Optional.ofNullable(e.getLastHurtMob()));
 		list.add(Optional.ofNullable(e.getLastHurtByMob()));
 		if (e instanceof Mob mob) {
-			list.add(Optional.ofNullable(mob.getTarget()));
+			list.add(Optional.ofNullable(mob.getTargetUnchecked()));
 		}
 		for (var target : list) {
 			if (target.isPresent() && isAlliedTo(target.get())) return true;
@@ -32,7 +32,7 @@ public class DungeonFaction extends HostileFaction {
 
 	public boolean validAlly(Entity other) {
 		if (other instanceof Mob mob) {
-			if (mob.getTarget() instanceof AbstractGolemEntity<?, ?> golem) {
+			if (mob.getTargetUnchecked() instanceof AbstractGolemEntity<?, ?> golem) {
 				return !golem.isHostile() || !uuid.equals(golem.getOwnerUUID());
 			}
 		}
