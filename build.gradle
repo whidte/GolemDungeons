@@ -3,6 +3,9 @@ plugins {
     id 'maven-publish'
     id 'net.neoforged.moddev' version '2.0.141'
     id 'idea'
+    id 'net.darkhax.curseforgegradle' version '[1.2,)'
+    id "at.stnwtr.gradle-secrets-plugin" version "1.0.1"
+    id "com.modrinth.minotaur" version "2.+"
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -209,4 +212,33 @@ dependencies {
 
 test {
     enabled = false
+}
+
+tasks.register('publishCurseForge', net.darkhax.curseforgegradle.TaskPublishCurseForge) {
+    group = 'publishing'
+    apiToken = secrets.get("curseforge_token")
+    def mainFile = upload(project.curseforge_project, new File("./build/libs/${mod_id}-${mod_version}.jar"))
+    mainFile.changelog = new File('./changelog.txt').text.split("\n\n\n")[0]
+    mainFile.addEnvironment("Client", "Server")
+    mainFile.addGameVersion("26.1.2")
+    mainFile.addModLoader("NeoForge")
+    mainFile.addRequirement("l2library", "modulargolems")
+    mainFile.releaseType = "beta"
+    disableVersionDetection()
+}
+
+modrinth {
+    token = secrets.get("modrinth_token")
+    projectId = project.modrinth_project
+    versionName = "Golem Dungoens ${project.mod_version}"
+    versionNumber = project.mod_version
+    versionType = "beta"
+    uploadFile = new File("./build/libs/${mod_id}-${mod_version}.jar")
+    gameVersions = ["26.1.2"]
+    loaders = ["neoforge"]
+    changelog = new File('./changelog.txt').text.split("\n\n")[0]
+    dependencies {
+        required.project "l2library"
+        required.project "modular-golems"
+    }
 }
