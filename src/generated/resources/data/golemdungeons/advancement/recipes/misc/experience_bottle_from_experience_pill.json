@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_experience_pill": {
+      "conditions": {
+        "items": [
+          {
+            "items": "golemdungeons:experience_pill"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "golemdungeons:experience_bottle_from_experience_pill"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_experience_pill"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "golemdungeons:experience_bottle_from_experience_pill"
+    ]
+  }
+}

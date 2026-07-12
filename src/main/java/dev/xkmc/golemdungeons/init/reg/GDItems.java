@@ -10,6 +10,7 @@ import dev.xkmc.golemdungeons.content.equipments.SculkScythe;
 import dev.xkmc.golemdungeons.content.item.HostileSummonWand;
 import dev.xkmc.golemdungeons.content.item.StructureEye;
 import dev.xkmc.golemdungeons.content.item.TrialMedal;
+import dev.xkmc.golemdungeons.content.item.XpItem;
 import dev.xkmc.golemdungeons.content.spawner.GolemTrialBlock;
 import dev.xkmc.golemdungeons.content.spawner.GolemTrialBlockEntity;
 import dev.xkmc.golemdungeons.content.spawner.GolemTrialRenderer;
@@ -48,6 +49,8 @@ public class GDItems {
 
 	public static final ItemEntry<TrialMedal> TRIAL_MEDAL;
 	public static final ItemEntry<Item> MEDAL_OF_CONQUEROR, FLAME_CORE;
+
+	public static final ItemEntry<XpItem> XP_PILL, XP_CAPSULE, XP_BUNDLE;
 
 	public static final ItemEntry<MetalGolemArmorItem> SAMURAI_HELMET, SAMURAI_CHESTPLATE, SAMURAI_SHINGUARD;
 
@@ -96,6 +99,10 @@ public class GDItems {
 		FLAME_CORE = REGISTRATE.item("flame_core", Item::new)
 				.properties(p -> p.rarity(Rarity.RARE).stacksTo(16).fireResistant())
 				.register();
+
+		XP_PILL = REGISTRATE.item("experience_pill", p -> new XpItem(p, 63)).register();
+		XP_CAPSULE = REGISTRATE.item("experience_capsule", p -> new XpItem(p, 567)).register();
+		XP_BUNDLE = REGISTRATE.item("experience_bundle", p -> new XpItem(p, 5103)).register();
 
 		ANCIENT_FORGE = AncientForge.buildItem("ancient_forge", VanillaGolemWeaponMaterial.IRON);
 		FLAME_SWORD = FlameSword.buildItem("flame_sword", VanillaGolemWeaponMaterial.NETHERITE);

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "golemdungeons:experience_capsule"
+  ],
+  "result": {
+    "count": 9,
+    "id": "golemdungeons:experience_pill"
+  }
+}

@@ -22,6 +22,10 @@ public class GDRecipeGen {
 
 		var ri = pvd.registries().lookupOrThrow(Registries.ITEM);
 
+		pvd.storage(() -> Items.EXPERIENCE_BOTTLE, RecipeCategory.MISC, GDItems.XP_PILL);
+		pvd.storage(GDItems.XP_PILL, RecipeCategory.MISC, GDItems.XP_CAPSULE);
+		pvd.storage(GDItems.XP_CAPSULE, RecipeCategory.MISC, GDItems.XP_BUNDLE);
+
 		unlock(pvd, ShapedRecipeBuilder.shaped(ri, RecipeCategory.MISC, GDItems.EYE_OF_ANCIENT_FACTORY.get())::unlockedBy, GolemItems.GOLEM_TEMPLATE.get())
 				.pattern(" A ").pattern("BEB").pattern(" B ")
 				.define('A', GolemItems.GOLEM_TEMPLATE)
