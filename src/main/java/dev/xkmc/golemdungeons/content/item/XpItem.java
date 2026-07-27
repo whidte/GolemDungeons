@@ -24,8 +24,13 @@ public class XpItem extends Item {
 
 	@Override
 	public InteractionResult use(Level level, Player player, InteractionHand hand) {
-		if (!level.isClientSide())
+		if (!level.isClientSide()) {
 			player.giveExperiencePoints(amount);
+			player.getCooldowns().addCooldown(player.getItemInHand(hand), 4);
+			if (!player.isCreative()) {
+				player.getItemInHand(hand).shrink(1);
+			}
+		}
 		return InteractionResult.SUCCESS;
 	}
 
