@@ -115,7 +115,7 @@
 	"golemdungeons.configuration.section.l2configs.golemdungeons.server.toml.title": "Golem Dungeons Server Configuration",
 	"golemdungeons.configuration.title": "Golem Dungeons Configuration",
 	"golemdungeons.title": "傀儡地牢",
-	"item.golemdungeons.experience_bundle": "经验碎块",
+	"item.golemdungeons.experience_bundle": "经验包",
 	"item.golemdungeons.experience_capsule": "经验胶囊",
 	"item.golemdungeons.experience_pill": "经验药片",
 	"modulargolems.tooltip.exp": "使用时给予玩家%s点经验"

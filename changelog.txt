@@ -1,2 +1,6 @@
+26.1.2.0+6
+- Add xp items to loot
+- Fix advancement background
+
 26.1.2.0+1
 - Initial Release

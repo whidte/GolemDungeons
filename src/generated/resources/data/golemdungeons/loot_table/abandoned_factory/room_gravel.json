@@ -47,6 +47,10 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:pitcher_pod"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "golemdungeons:experience_capsule"
         }
       ],
       "rolls": 1.0

@@ -19,7 +19,7 @@
   },
   "display": {
     "announce_to_chat": false,
-    "background": "golemdungeons:textures/gui/advancements/backgrounds/dungeons.png",
+    "background": "golemdungeons:gui/advancements/backgrounds/dungeons",
     "description": {
       "translate": "advancements.golemdungeons.dungeons.visit_abandoned_factory.description"
     },
